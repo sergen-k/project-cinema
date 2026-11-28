@@ -1,3 +1,5 @@
+
+
 public class Finances
 {
     private static List<OptionBase> _options =  new();
@@ -7,18 +9,31 @@ public class Finances
 
     public static void Start()
     { 
-    _options.Add(new SelectOption("User Finances"));
-    _options.Add(new SelectOption("Movie Finances"));
+      // make it a scrollable menu and have it not display duplicates. 
+
+      // then have it  show the combined Cost of all the Timetables of that movie id. 
+
+      // then have the option to group it by year,month,day,week, between  2 dates, and an after 1 date. 
+  
+    _options.Add(new SelectOption("Track Movie Total Revenue"));
+
+    _options.Add(new SelectOption("Track Movie Screening Revenue"));
+    _options.Add(new SelectOption("Track an Extra's Revenue"));
+    _options.Add(new SelectOption("Track an Events Revenue"));
+
 
       ConsoleMenu Menu = new();
      
       Menu.SetOptions(_options);
       Menu.SelectOption();
      _options.Clear();
+
+
+     
+      MovieFinances(Menu);
+
     
-   //TODO je wilt dat een finance rol op deze pagina kan komen 
            
-   //TODO als je een user finance gaat pakken moet je alle tables checken 
 
     }
 
@@ -26,38 +41,26 @@ public class Finances
 
 
 
-  public static void UserFinances()
-  {
-     // alles van de user finances moet hierin en dan de checks doe je bij de logic. 
-
-     // pak eerst alle users, 
-
-   
-  }
-
-
- public static void MovieFinances()
+ public static void MovieFinances(ConsoleMenu Menu)
   {
      // pak all de movies waar een timetable in zit en vanuit bestaat. 
      ConsoleMenu timetablemenu = new();
      TimetableLogic timetableLogic = new();
+     MovieLogic movieLogic = new();
      List<TimetableModel> AllTimeTables = timetableLogic.SelectAll();
      _options.Clear();
-
+     List<MovieModel> AllMovieInTimetables = [];
      foreach( TimetableModel AllTimetable in AllTimeTables)
     {
-      _options.Add(new SelectOption(AllTimetable.MovieId.ToString()));
+    
+      // foreach timetable pull a query from te movie timetable and have it be there so i can pull and put it in the list and have the 
+      MovieModel movie = movieLogic.Select((int)AllTimetable.MovieId);
+      AllMovieInTimetables.Add(movie);
+      _options.Add(new SelectOption(movie.Title));
+  
     }
-     
-     
-
- 
-     
-
-   
-   
-      
-
+    Menu.SetOptions(_options);
+    Menu.SelectOption();
   }
 
 }
