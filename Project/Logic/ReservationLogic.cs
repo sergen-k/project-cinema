@@ -35,4 +35,22 @@ public class ReservationLogic
     {
         return _reservationAccess.WriteAndGetId(reservation);
     }
+
+
+
+
+    public double GetTotalCostByMovie(MovieModel movie)
+    {
+       
+
+       return _reservationAccess.GetTotalCostByMovie(movie);
+
+    }
+
+
+    public double GetTotalCostByMovieYesterday(MovieModel movie)
+    {
+        
+        return _reservationAccess.GetTotalCostYesterday(movie);
+    }
 }

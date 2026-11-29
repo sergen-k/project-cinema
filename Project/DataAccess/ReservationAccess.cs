@@ -1,5 +1,7 @@
+
 using Dapper;
 using Microsoft.Data.Sqlite;
+
 
 public class ReservationAccess : IDataAccess<ReservationModel>
 {
@@ -7,6 +9,13 @@ public class ReservationAccess : IDataAccess<ReservationModel>
     private SqliteConnection _connection = new SqliteConnection($"Data Source=DataSources/project.db");
 
     private string Table = "Reservation";
+
+    private long Today = new DateTimeOffset(DateTime.Today).ToUnixTimeSeconds();
+
+    private static long monthAgo = new DateTimeOffset(DateTime.Today.AddMonths(-1)).ToUnixTimeSeconds();
+    private long weekAgo = new DateTimeOffset(DateTime.Today.AddDays(-7)).ToUnixTimeSeconds();
+
+    private static long Yesterday => new DateTimeOffset(DateTime.Today.AddDays(-1)).ToUnixTimeSeconds();
 
     public void Write(ReservationModel reservation)
     {
@@ -23,7 +32,7 @@ public class ReservationAccess : IDataAccess<ReservationModel>
 
         return _connection.Query<long>(sql, reservation).First();
     }
-    
+
     public long getNextReservationId()
     {
         string sql = $"SELECT COALESCE(MAX(id), 0) + 1 FROM {Table}";
@@ -32,16 +41,16 @@ public class ReservationAccess : IDataAccess<ReservationModel>
     }
 
 
-    public ReservationModel SelectAllById(int id )
+    public ReservationModel SelectAllById(int id)
     {
         string sql = $"SELECT * FROM {Table} WHERE  id = @Id";
-        return _connection.QueryFirstOrDefault<ReservationModel>(sql, new {Id = id});
+        return _connection.QueryFirstOrDefault<ReservationModel>(sql, new { Id = id });
     }
 
     public List<ReservationModel> GetByUser(UserModel user)
     {
         string sql = $"SELECT * FROM {Table} WHERE userId = @UserId";
-        return _connection.Query<ReservationModel>(sql, new { UserId = user.Id}).ToList();
+        return _connection.Query<ReservationModel>(sql, new { UserId = user.Id }).ToList();
     }
 
     public void Update(ReservationModel reservation)
@@ -49,6 +58,37 @@ public class ReservationAccess : IDataAccess<ReservationModel>
         string sql = $"UPDATE {Table} SET movieShowingId = @MovieShowingId, userId = @UserId, peaple = @Peaple WHERE id = @Id";
         _connection.Execute(sql, reservation);
     }
+
+    public double GetTotalCostByMovie(MovieModel movie)
+    {
+
+        string sql = $"Select SUM(Reservation.TotalCost) FROM {Table} JOIN TimeTable ON Reservation.movieShowingID = Timetable.id  Where Timetable.movieid = @id";
+        return _connection.QuerySingle<double>(sql, new { id = movie.Id });
+    }
+
+    public double GetTotalCostToday(MovieModel movie)
+    {
+        string sql = $"Select SUM(Reservation.TotalCost) FROM {Table} JOIN TimeTable ON Reservation.movieShowingID = Timetable.id  Where Timetable.movieid = @id AND Timetable.startTime > @today";
+        return _connection.QuerySingle<double>(sql, new { id = movie.Id,
+         today = Today
+        
+         });
+
+    }
+
+     public double GetTotalCostYesterday(MovieModel movie)
+    {
+        string sql = $"Select SUM(Reservation.TotalCost) FROM {Table} JOIN TimeTable ON Reservation.movieShowingID = Timetable.id  Where Timetable.movieid = @id AND Timetable.startTime > @yesterday";
+        return _connection.QuerySingle<double>(sql, new { id = movie.Id,
+         yesterday = Yesterday
+        
+         });
+
+    }
+
+
+
+
 
     public void Delete(ReservationModel reservation)
     {
