@@ -1,7 +1,7 @@
 using Dapper;
 using Microsoft.Data.Sqlite;
 
-public class SeatAccess: IDataAccess<SeatModel>
+public class SeatAccess : IDataAccess<SeatModel>
 {
 
     private SqliteConnection _connection = new SqliteConnection($"Data Source=DataSources/project.db");
@@ -14,23 +14,23 @@ public class SeatAccess: IDataAccess<SeatModel>
         _connection.Execute(sql, reservation);
     }
 
-    public  SeatModel SelectAllById(int id )
+    public SeatModel SelectAllById(int id)
     {
         string sql = $"SELECT * FROM {Table} WHERE  id = @Id";
-        return _connection.QueryFirstOrDefault<SeatModel>(sql, new {Id = id});
+        return _connection.QueryFirstOrDefault<SeatModel>(sql, new { Id = id });
     }
 
-    public  SeatModel SelectFromSeatOrder(SeatOrderModel model )
+    public SeatModel SelectFromSeatOrder(SeatOrderModel model)
     {
         string sql = $"SELECT * FROM {Table} WHERE id = @SeatId";
         return _connection.QueryFirstOrDefault<SeatModel>(sql, model);
     }
 
 
-    public  List<SeatModel> SelectByRoom(int room)
+    public List<SeatModel> SelectByRoom(int room)
     {
         string sql = $"SELECT * FROM {Table} WHERE roomnumber = @RoomNumber";
-        return _connection.Query<SeatModel>(sql, new {RoomNumber = room}).ToList();
+        return _connection.Query<SeatModel>(sql, new { RoomNumber = room }).ToList();
     }
 
 
@@ -58,5 +58,19 @@ public class SeatAccess: IDataAccess<SeatModel>
     {
         string sql = $"DELETE FROM {Table} WHERE id = @Id";
         _connection.Execute(sql, new { Id = Seat.Id });
+    }
+
+    public bool IsSeatReserved(TimetableModel timeslot, SeatModel seat)
+    {
+        string sql = @"select count(*) from SeatOrder
+                        INNER JOIN Reservation on reservationId = Reservation.id
+                        WHERE 
+                        seatId = @Seat
+                        AND
+                        Reservation.movieShowingId = @Timeslot";
+
+
+
+        return _connection.ExecuteScalar<int>(sql, new { Timeslot = timeslot.Id, Seat = seat.Id }) != 0;
     }
 }

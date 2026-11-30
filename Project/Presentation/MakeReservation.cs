@@ -93,14 +93,15 @@ public static class MakeReservation
 
         Console.Clear();
 
+        Console.WriteLine(timeslot.RoomNumber);
         MovieRoom movieRoom = timeslot.RoomNumber switch
         {
            1 => new SeatRoomA(),
            2 => new SeatRoomB(),
         };
 
-        SeatSelection seatSelection = new(movieRoom);
-        List<SeatModel> toReserveSeats = seatSelection.Start(timeslot, numberOfSeats, selectedEvent);
+        SeatSelection seatSelection = new(timeslot, movieRoom, numberOfSeats, selectedEvent);
+        List<SeatModel> toReserveSeats = seatSelection.Start();
         if (toReserveSeats == null) {return;}
         Console.Clear();
 
