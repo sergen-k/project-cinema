@@ -6,70 +6,32 @@ public class ViewReservation
     private readonly SeatLogic _seatLogic = new();
     private readonly MovieLogic _movieLogic = new();
 
-    private List<(Int64, string, DateTime, double)> _reservations = [];
+    private List<(ReservationModel, string, DateTime, double)> _reservations = [];
     private int _pageNumber = 0;
+    private List<OptionBase> _options = new();
 
     public void Start()
     {
-        
         FetchData(UserLogic.CurrentAccount);
-
-        Console.WriteLine("overview of your reservations:");
-        while (true)
+        ScrollableMenu menu = new();
+        _options.Clear();
+        foreach (var item in _reservations)
         {
-            Console.Clear();
-            PrintTable();
-            PrintMenu();
-            string userInput = MenuInput();
-            switch (userInput)
-            {
-                case "Q":
-                Console.Clear();
-                return;
-                case "+":
-                    if (10 * (_pageNumber + 1) <= _reservations.Count) _pageNumber++;
-                    break;
-                case "-": if (_pageNumber - 1 >= 0) _pageNumber--; break;
-            }
-
+            (ReservationModel model, string title, DateTime time, double price) = item;
+            string infoline = $"{title}, {time}, {price}";
+            _options.Add(new ScrollOption(infoline));
         }
-
-    }
-
-
-    public void PrintTable()
-    {
-        int min = Math.Min(Math.Max(0, _pageNumber * 10), _reservations.Count);
-        int max = Math.Min(_pageNumber * 10 + 9, _reservations.Count);
-
-        Console.WriteLine("ReservationNumber; Movie title; Date; Price ");
-
-        foreach (var x in _reservations[min..max])
+        menu.SetOptions(_options);
+        int option = menu.SelectOption();
+        if (option == -1) { return; }
+        ReservationModel selectedReservation = _reservations[option].Item1;
+        System.Console.WriteLine(selectedReservation);
+        if (selectedReservation is null) return;
+        else
         {
-            Console.WriteLine($"{x.Item1}; {x.Item2}; {x.Item3:dd/MM - HH:mm}; {x.Item4}");
-        }
-    }
+            InspectReservation inspectReservation = new();
+            inspectReservation.Start(selectedReservation);
 
-    public void PrintMenu()
-    {
-        Console.WriteLine(" Press +/- to swap pages. Press Q to exit. ");
-    }
-
-
-    public string MenuInput()
-    {
-        string[] validOptions = { "Q", "+", "-" };
-        while (true)
-        {
-            string userInput = Console.ReadLine()!;
-            if (validOptions.Contains(userInput))
-            {
-                return userInput;
-            }
-            else
-            {
-                Console.WriteLine("Please enter one of the valid options: Q, +, - to continue");
-            }
         }
     }
 
@@ -100,7 +62,7 @@ public class ViewReservation
             }
 
 
-            _reservations.Add((reservation.Id, movie.Title, timetable.HumanReadableStartTime, totalCost));
+            _reservations.Add((reservation, movie.Title, timetable.HumanReadableStartTime, totalCost));
         }
     }
 }

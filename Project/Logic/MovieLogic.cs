@@ -8,7 +8,7 @@ public class MovieLogic
 
     public bool AddMovie(UserModel? user, string title, string genre, string director, string description, long ageLimit, string duration)
     {
-        if (user == null || user.Role != "admin")
+        if (user == null || user.Role != "Admin")
         {
             return false;
         }
@@ -91,6 +91,27 @@ public class MovieLogic
     public List<MovieModel> SelectNextTwoWeeks()
     {
         return _movieAccess.SelectNextTwoWeeks();
+    }
+
+
+    public static string AgeToCategory(long age)
+    {
+        if (age < 0) return "Invalid age";
+        if (age < 13) return "PG";
+        if (age >= 13  && age < 16)
+        {
+            return "PG-13";
+        } else {
+            return "R";
+        }
+    }
+    public bool MovieHasEvent(long movieId, List<EventTimetableModel> eventTimetables, List<TimetableModel> movieTimetables)
+    {
+        bool hasEvent = movieTimetables
+        .Where(t => t.MovieId == movieId)
+        .Any(t => eventTimetables.Any(et => et.TimetableId == t.Id));
+
+        return hasEvent;
     }
 
 }

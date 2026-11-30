@@ -7,7 +7,7 @@ public static class AdminAddMovie
         Console.WriteLine("=== Add Movie ===");
 
         string title = AskForInput("Enter movie title:");
-        string genre = AskForInput("Enter movie genre:");
+        string genre = AskGenre();
         string director = AskForInput("Enter movie director:");
         string description = AskForInput("Enter movie description:");
         long ageLimit = AskForAgeLimit();
@@ -32,6 +32,34 @@ public static class AdminAddMovie
         {
             Console.WriteLine("Failed to add movie. Please check the information.");
         }
+    }
+
+
+    private static string AskGenre()
+    {
+        string[] genres = ["Fantasy", "Comedy", "Drama", "Action", "Horror", "Sci-Fi"];
+
+        List<OptionBase> options = new();
+        options.Add(new InfoOption("===== SELECT A GENRE ====="));
+        foreach (string genre in genres)
+        {
+            options.Add(new SelectOption(genre));
+        }
+
+        ConsoleMenu menu = new();
+        menu.SetOptions(options);
+
+        int chosen = menu.SelectOption();
+        Console.Clear();
+
+        // -1 = escape / return, same as the old empty-string fallback
+        if (chosen == -1)
+        {
+            return "-";
+        }
+
+        // index 0 is the InfoOption header, so genres are shifted by 1
+        return genres[chosen - 1];
     }
 
     private static string AskForInput(string message)
@@ -65,7 +93,7 @@ public static class AdminAddMovie
 
         if (choice == "2")
         {
-            return 0;
+            return 1;
         }
 
         Console.WriteLine("Enter minimum age:");
