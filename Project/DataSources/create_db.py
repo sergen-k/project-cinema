@@ -232,17 +232,19 @@ INSERT INTO Seat VALUES(148,1,1,10.0);
 INSERT INTO Seat VALUES(149,1,1,10.0);
 INSERT INTO Seat VALUES(150,1,1,10.0);
 """
+
 create_reservation_table = """
 CREATE TABLE IF NOT EXISTS "Reservation" (
   `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
   `movieShowingId` INT,
-  `userId` INT, People INTEGER,
+  `userId` INT,
+  `People` INTEGER,
+  `totalCost` REAL,
   FOREIGN KEY (`movieShowingId`)
       REFERENCES `Timetable`(`id`),
   FOREIGN KEY (`userId`)
       REFERENCES `User`(`id`)
 );"""
-
 
 create_seat_order_table = """
 CREATE TABLE IF NOT EXISTS "SeatOrder" (
@@ -335,14 +337,19 @@ insert_default_event_timetables = """
 INSERT INTO EventTimetable VALUES(1, 1, 1);
 INSERT INTO EventTimetable VALUES(2, 2, 2);
 """
-
 import sqlite3
 import os
 
-if os.path.exists("DataSources/project.db"):
-    os.remove("DataSources/project.db")
+db_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "project.db"
+)
 
-con = sqlite3.connect("DataSources/project.db")
+if os.path.exists(db_path):
+    os.remove(db_path)
+
+con = sqlite3.connect(db_path)
+
 con.execute(create_movie)
 con.executescript(insert_default_movies)
 con.execute(create_timetable_table)

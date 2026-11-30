@@ -21,12 +21,12 @@ public static class AdminChangeUserSettings
         case -1:
           return;
         case 0:
-          // print out a list with all the users.
+         
           UserAccess userAccess = new();
           List<UserModel> allUsers = userAccess.SelectAll();
           while (true)
           {
-            // converts the user models and the first name and last name and role into a list
+          
 
             ConsoleMenu allUserOptions = new();
             _options.Clear();

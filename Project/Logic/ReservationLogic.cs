@@ -53,4 +53,14 @@ public class ReservationLogic
         
         return _reservationAccess.GetTotalCostYesterday(movie);
     }
+
+    public double GetTotalCostByMovieLastMonth(MovieModel movie)
+    {
+        return 0.2;
+    }
+
+    public double GetTotalCostByMovieBetweenTwodates(MovieModel movie,long StartTime, long EndTime)
+    {
+        return _reservationAccess.GetTotalCostBetweenTwoDates(movie,StartTime,EndTime);
+    }
 }

@@ -18,7 +18,6 @@ public class Finances
     {
 
       _options.Add(new SelectOption("Track Movie Total Revenue"));
-      _options.Add(new SelectOption("Track Movie Screening Revenue"));
       _options.Add(new SelectOption("Track an Extra's Revenue"));
       _options.Add(new SelectOption("Track an Events Revenue"));
 
@@ -36,6 +35,9 @@ public class Finances
           MovieFinances();
           break;
 
+
+        case "track All Movies":
+        // daarna een menu om ze te ranken van laagst tot hoogst en van hoogst tot laagst
         case "Track Movie Screening Revenue":
           // track movie screenings
           break;
@@ -116,11 +118,12 @@ public class Finances
         break;
        
         case "Last week":
+        // pak van vorige week
         break;
 
 
         case "Last month":
-
+        // pak van vorige maand
         break;
 
         case "Total":
@@ -131,7 +134,20 @@ public class Finances
         break;
 
         case "Between 2 dates":
-        
+
+       string StrStartDate ;
+       string StrEndDate ;
+       Console.Clear();
+       // TODO put in DateChecks that its the correct format
+       Console.WriteLine("Please put it the Start Date'dd-MM-yyyy");
+       StrStartDate = Console.ReadLine();
+       DateTime StartDate = DateTime.ParseExact(StrStartDate,"dd-MM-yyyy",null);
+       long StartDateUnix = new DateTimeOffset(StartDate).ToUnixTimeSeconds();
+       Console.WriteLine("Please put it the end Date'dd-MM-yyyy");
+        StrEndDate = Console.ReadLine();
+        DateTime EndDate = DateTime.ParseExact(StrEndDate,"dd-MM-yyyy",null);
+       long EndDateUnix = new DateTimeOffset(EndDate).ToUnixTimeSeconds();
+      reservationLogic.GetTotalCostByMovieBetweenTwodates(selectedMovie,StartDateUnix,EndDateUnix);
         break;
       }
       
