@@ -56,9 +56,6 @@ public class ViewReservation
 
             }
 
-            _reservations.Clear();
-
-
         }
     }
 
