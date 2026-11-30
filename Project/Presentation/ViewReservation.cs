@@ -15,25 +15,50 @@ public class ViewReservation
         FetchData(UserLogic.CurrentAccount);
         ScrollableMenu menu = new();
         _options.Clear();
-        foreach (var item in _reservations)
+
+        while (true)
         {
-            (ReservationModel model, string title, DateTime time, double price) = item;
-            string infoline = $"{title}, {time}, {price}";
-            _options.Add(new ScrollOption(infoline));
-        }
-        menu.SetOptions(_options);
-        int option = menu.SelectOption();
-        if (option == -1) { return; }
-        ReservationModel selectedReservation = _reservations[option].Item1;
-        System.Console.WriteLine(selectedReservation);
-        if (selectedReservation is null) return;
-        else
-        {
-            InspectReservation inspectReservation = new();
-            inspectReservation.Start(selectedReservation);
+
+            int result = OldOrUpcoming();
+            if (result == -1) { return; }
+
+
+            foreach (var item in _reservations)
+            {
+                (ReservationModel model, string title, DateTime time, double price) = item;
+
+                // upcoming
+                if ((time > DateTime.Now && result == 1) || (time < DateTime.Now && result == 0))
+                {
+                    string infoline = $"{title}, {time}, {price}";
+                    _options.Add(new ScrollOption(infoline));
+                }
+
+            }
+            menu.SetOptions(_options);
+            int option = menu.SelectOption();
+            if (option == -1) { continue; }
+            ReservationModel selectedReservation = _reservations[option].Item1;
+            System.Console.WriteLine(selectedReservation);
+            if (selectedReservation is null) return;
+            else
+            {
+                InspectReservation inspectReservation = new();
+                inspectReservation.Start(selectedReservation);
+
+            }
 
         }
     }
+
+    public int OldOrUpcoming()
+    {
+        ConsoleMenu menu = new();
+        menu.SetOptions([new ScrollOption("Past"), new ScrollOption("Upcoming")]);
+
+        return menu.SelectOption();
+    }
+
 
     public void FetchData(UserModel user)
     {
