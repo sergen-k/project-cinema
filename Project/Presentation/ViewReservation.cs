@@ -20,7 +20,11 @@ public class ViewReservation
         {
 
             int result = OldOrUpcoming();
-            if (result == -1) { return; }
+            if (result == -1)
+            {
+                _options.Clear();
+                return;
+            }
 
 
             foreach (var item in _reservations)
@@ -37,7 +41,11 @@ public class ViewReservation
             }
             menu.SetOptions(_options);
             int option = menu.SelectOption();
-            if (option == -1) { continue; }
+            if (option == -1)
+            {
+                _options.Clear();
+                continue;
+            }
             ReservationModel selectedReservation = _reservations[option].Item1;
             System.Console.WriteLine(selectedReservation);
             if (selectedReservation is null) return;
@@ -47,6 +55,9 @@ public class ViewReservation
                 inspectReservation.Start(selectedReservation);
 
             }
+
+            _reservations.Clear();
+
 
         }
     }
