@@ -100,7 +100,7 @@ public static class MakeReservation
         };
 
         SeatSelection seatSelection = new(movieRoom);
-        List<SeatModel> toReserveSeats = seatSelection.Start(timeslot, numberOfSeats);
+        List<SeatModel> toReserveSeats = seatSelection.Start(timeslot, numberOfSeats, selectedEvent);
         if (toReserveSeats == null) {return;}
         Console.Clear();
 
