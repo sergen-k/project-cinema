@@ -32,7 +32,7 @@ public class ViewReservation
                 (ReservationModel model, string title, DateTime time, double price) = item;
 
                 // upcoming
-                if ((time > DateTime.Now && result == 1) || (time < DateTime.Now && result == 0))
+                if ((time >= DateTime.Now && result == 1) || (time < DateTime.Now && result == 0))
                 {
                     string infoline = $"{title}, {time}, {price}";
                     _options.Add(new ScrollOption(infoline));
@@ -53,7 +53,7 @@ public class ViewReservation
             {
                 InspectReservation inspectReservation = new();
                 inspectReservation.Start(selectedReservation);
-
+                _options.Clear();
             }
 
         }
