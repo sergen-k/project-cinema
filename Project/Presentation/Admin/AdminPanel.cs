@@ -24,8 +24,8 @@ static class AdminPanel
             Console.Clear();
             switch (_options[chosenOption].Label)
             {
-                case "Change User Settings":
-                    AdminChangeUserSettings.Start();
+                case "Manage Users":
+                    AdminManageUsers.Start();
                     break;
 
                 case "Add Movie":
@@ -49,9 +49,9 @@ static class AdminPanel
         ConsoleMenu menu = new();
         _options.Clear();
         _options.Add(new InfoOption(Banner));
-        _options.Add(new SelectOption("Change User Settings"));
-        _options.Add(new SelectOption("Add Movie"));
+        _options.Add(new SelectOption("Manage Users"));
         _options.Add(new SelectOption("Manage Screenings"));
+        _options.Add(new SelectOption("Add Movie"));
         _options.Add(new SelectOption("Events Panel"));
         menu.SetOptions(_options);
         return menu.SelectOption();

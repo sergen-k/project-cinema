@@ -268,8 +268,18 @@ CREATE TABLE IF NOT EXISTS "User" (
   "role" TEXT
 );"""
 
-insert_admin  = """
-    INSERT INTO User VALUES(1,'Yessin','Zoundri','admin@cinema.nl',612345678,'240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9',19900101,'Admin');"""
+insert_accounts = """
+INSERT INTO User VALUES(1,'Yessin','Zoundri','admin@cinema.nl',612345678,'240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9',19900101,'Admin');
+INSERT INTO User VALUES(2,'Alex','Morgan','testuser1@example.com',31600000001,'e20be0758d2b532c7d3dc10916cf2f582d35cd36b3db5b7282f8301dcc46beff',797644800,'User');
+INSERT INTO User VALUES(3,'Jamie','Lee','testuser2@example.com',31600000002,'e20be0758d2b532c7d3dc10916cf2f582d35cd36b3db5b7282f8301dcc46beff',590976000,'User');
+INSERT INTO User VALUES(4,'Taylor','Reed','testuser3@example.com',31600000003,'e20be0758d2b532c7d3dc10916cf2f582d35cd36b3db5b7282f8301dcc46beff',978652800,'User');
+INSERT INTO User VALUES(5,'Casey','Patel','testuser4@example.com',31600000004,'e20be0758d2b532c7d3dc10916cf2f582d35cd36b3db5b7282f8301dcc46beff',713923200,'User');
+INSERT INTO User VALUES(6,'Jordan','Kim','testuser5@example.com',31600000005,'e20be0758d2b532c7d3dc10916cf2f582d35cd36b3db5b7282f8301dcc46beff',912643200,'User');
+INSERT INTO User VALUES(7,'Riley','Chen','testworker1@example.com',31600000006,'e20be0758d2b532c7d3dc10916cf2f582d35cd36b3db5b7282f8301dcc46beff',488246400,'Worker');
+INSERT INTO User VALUES(8,'Sam','Rivera','testworker2@example.com',31600000007,'e20be0758d2b532c7d3dc10916cf2f582d35cd36b3db5b7282f8301dcc46beff',952732800,'Worker');
+INSERT INTO User VALUES(9,'Morgan','Blake','testworker3@example.com',31600000008,'e20be0758d2b532c7d3dc10916cf2f582d35cd36b3db5b7282f8301dcc46beff',659836800,'Worker');
+INSERT INTO User VALUES(10,'Avery','Quinn','testuser9@example.com',31600000009,'e20be0758d2b532c7d3dc10916cf2f582d35cd36b3db5b7282f8301dcc46beff',855878400,'User');"""
+
 create_consumable_table = """
 CREATE TABLE Consumable (
     id INTEGER PRIMARY KEY,
@@ -352,7 +362,7 @@ con.executescript(insert_room_1)
 con.execute(create_reservation_table)
 con.execute(create_seat_order_table)
 con.execute(create_user_table)
-con.execute(insert_admin)
+con.executescript(insert_accounts)
 con.execute(create_consumable_table)
 con.executescript(insert_default_consumable)
 con.execute(create_consumable_order_table)

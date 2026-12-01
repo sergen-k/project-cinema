@@ -1,7 +1,3 @@
-using System.Security.Cryptography;
-using System.Text;
-
-
 static class UserLogin
 {
     private static UserLogic _userLogic = new();
@@ -9,25 +5,17 @@ static class UserLogin
     public static void Start()
     {
 
-        string email = AskForEmail();
-
-        if (email == "0")
-        {
-            Console.CursorVisible = false;
-            return;
-        }
-
         int attempts = 0;
 
+        
+
+        string email = AskForEmail();
+        if (email == null) {return;}
+        Console.Clear();
         while (attempts < 3)
         {
-            string? password = AskForPassword();
-
-            if (password == null)
-            {
-                Console.CursorVisible = false;
-                return;
-            }
+            string password = AskForPassword();
+            if (password == null) {return;}
 
             UserModel? acc = _userLogic.CheckLogin(email, password);
 
@@ -38,63 +26,65 @@ static class UserLogin
                 Console.WriteLine("Welcome back " + acc.FirstName + " " + acc.LastName);
                 Console.WriteLine("Login successful!");
 
-                Console.CursorVisible = false;
                 return;
             }
-
-            attempts++;
-
-            if (attempts < 3)
+            else
             {
-                Console.WriteLine("Incorrect password.");
-                Console.WriteLine("Attempts remaining: " + (3 - attempts));
+                attempts++;
+
+
+                if (attempts < 3)
+                {
+                    Console.WriteLine("Attempts remaining: " + (3 - attempts));
+                }
             }
         }
 
         Console.WriteLine("Too many failed login attempts.");
-        Console.WriteLine("Returning to the main menu...");
+        Console.WriteLine("You cannot try again in this login session.");
+        Console.WriteLine("Press any key to return to the main menu...");
 
+        Console.ReadKey(true);
         Console.CursorVisible = false;
     }
 
     private static string AskForEmail()
     {
+        Console.Clear();
+        Console.WriteLine("Please enter your email address, enter 'Q' to return to menu:");
         while (true)
         {
-            Console.WriteLine("Please enter your email address (0 to go back):");
-
-            string? email = Console.ReadLine();
-
-            if (email == "0")
+            string? email = Console.ReadLine().ToLower();
+            if (email == "q")
             {
-                return "0";
+                return null;
             }
-
-            if (string.IsNullOrEmpty(email) || !_userLogic.IsValidEmail(email))
+            else if (string.IsNullOrEmpty(email))
             {
-                Console.WriteLine("Please enter a valid email address (e.g. name@example.com).");
-                continue;
+                Console.Clear();
+                Console.WriteLine("Email cannot be empty. Please try again:");
             }
-
-            return email;
+            else if (!_userLogic.EmailAlreadyExists(email))
+            {
+                Console.Clear();
+                Console.WriteLine("No account with this email exists. Please try again:");
+            }
+            else
+            {
+                return email;
+            }
         }
     }
 
-    private static string? AskForPassword()
+    private static string AskForPassword()
     {
-        Console.WriteLine("Please enter your password (Esc to go back):");
+        Console.WriteLine("Please enter your password, press Escape to return to menu:");
 
         string password = "";
 
         while (true)
         {
             ConsoleKeyInfo key = Console.ReadKey(true);
-
-            if (key.Key == ConsoleKey.Escape)
-            {
-                Console.WriteLine();
-                return null;
-            }
 
             if (key.Key == ConsoleKey.Enter)
             {
