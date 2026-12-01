@@ -20,8 +20,11 @@ public static class AdminEventsPanel
                     CreateEvent();
                     break;
  
-                case "View Events":
+                case "Schedule Events":
                     ViewEvents();
+                    break;
+                case "Edit Events":
+                    EditEvents();
                     break;
             }
         }
@@ -33,7 +36,8 @@ public static class AdminEventsPanel
  
         _options.Add(new InfoOption("===== EVENT MANAGEMENT ====="));
         _options.Add(new SelectOption("Create Event"));
-        _options.Add(new SelectOption("View Events"));
+        _options.Add(new SelectOption("Edit Events"));
+        _options.Add(new SelectOption("Schedule Events"));
     }
  
     private static void CreateEvent()
@@ -108,6 +112,100 @@ public static class AdminEventsPanel
         SelectMovie(selectedEvent);
     }
  
+
+    private static void EditEvents()
+    {
+        Console.WriteLine("Select an event to edit");
+        EventLogic eventLogic = new();
+        EventTimetableLogic eventTimetableLogic = new();
+
+        List<EventModel> events = eventLogic.SelectAll();
+
+        List<OptionBase> eventOptions = new(); 
+        foreach (var _event in events)
+        {
+            if(!eventTimetableLogic.HasBeenScheduled(_event))
+            {
+                eventOptions.Add(new SelectOption($"{_event.Name}")); 
+            }
+        }
+
+        ConsoleMenu eventMenu = new();
+        eventMenu.SetOptions(eventOptions);
+        int chosenEvent = eventMenu.SelectOption();
+ 
+
+    
+        if (chosenEvent == -1)
+            return;
+
+        Console.Clear();
+
+        EventModel toEdit = events[chosenEvent];
+
+        Console.WriteLine("Write a new name for the event (press enter to keep old name)");
+        string newName = Console.ReadLine().Trim();
+        if(String.IsNullOrEmpty(newName))
+        {
+            newName = toEdit.Name;
+        }
+
+        Console.WriteLine("Write a new description for the event (press enter to keep old description)");
+        string newDescription = Console.ReadLine().Trim();
+        if(String.IsNullOrEmpty(newDescription))
+        {
+            newDescription = toEdit.Description;
+        }
+
+        Console.WriteLine("Fill in a new cost for the event (press enter to keep old cost)");
+        string newCostEntered = Console.ReadLine();
+        double newCost;
+
+        if(String.IsNullOrEmpty(newCostEntered))
+        {
+            newCost = toEdit.Cost;
+        } else {
+            do
+            {  
+                if(double.TryParse(newCostEntered, out double correct))
+                {
+                    newCost = correct;
+                    break;
+                }
+                else
+                {
+                    Console.WriteLine("Please fill in a correct decimal number");
+                    newCostEntered = Console.ReadLine();
+                    continue;
+                }
+
+            } while (true);
+        }
+
+        Console.Clear();
+
+        Console.WriteLine("== Confirm Edit ==");
+        Console.WriteLine($"New name: {newName}");
+        Console.WriteLine($"New description: {newDescription}");
+        Console.WriteLine($"New cost: {newCost}");
+
+        Console.WriteLine("press y to confirm, n to cancel");
+        ConsoleKey answer = Console.ReadKey().Key;
+
+        if(answer == ConsoleKey.Y)
+        {
+            toEdit.Name = newName;
+            toEdit.Description = newDescription;
+            toEdit.Cost = newCost;
+
+            eventLogic.UpdateEvent(toEdit);
+        } else
+        {
+            return;
+        }
+
+    }
+
     private static void SelectMovie(EventModel selectedEvent)
     {
         TimetableLogic timetableLogic = new();
