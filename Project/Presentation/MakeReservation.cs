@@ -92,9 +92,17 @@ public static class MakeReservation
         int numberOfSeats = AmountOfSeats();
 
         Console.Clear();
-        SeatSelection seatSelection = new();
-        List<SeatModel> toReserveSeats = seatSelection.Start(timeslot, numberOfSeats, selectedEvent);
-        if (toReserveSeats == null) { return; }
+
+        Console.WriteLine(timeslot.RoomNumber);
+        MovieRoom movieRoom = timeslot.RoomNumber switch
+        {
+           1 => new SeatRoomA(),
+           2 => new SeatRoomB(),
+        };
+
+        SeatSelection seatSelection = new(timeslot, movieRoom, numberOfSeats, selectedEvent);
+        List<SeatModel> toReserveSeats = seatSelection.Start();
+        if (toReserveSeats == null) {return;}
         Console.Clear();
 
         double totalPrice = toReserveSeats.Sum(x => x.SeatCost);
@@ -133,7 +141,7 @@ public static class MakeReservation
         string seatInfo = "";
         foreach (var item in toReserveSeats)
         {
-            var result = SeatRoomA.GetSeatInfo(item);
+            var result = movieRoom.GetSeatInfo(item);
             if (result != null)
             {
                 (int row, int col) = ((int, int))result;
