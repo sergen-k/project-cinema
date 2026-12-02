@@ -7,6 +7,9 @@ team members:
 - JIASHALAITI
 - Rik
 
+Create Data:
+- python3 DataSources/create_db.py
+
 
 As a customer i want to be able to get information about a movie so i can see if i want to make a reservation
 
