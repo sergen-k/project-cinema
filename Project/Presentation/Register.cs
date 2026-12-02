@@ -55,9 +55,7 @@ public static class Register
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("Enter your first name");
-            Console.WriteLine("- Must be at least 2 characters long");
-            Console.WriteLine("- Enter \"Q\" to quit account creation");
+            Console.WriteLine(_userLogic.AccountCriteria["First Name"]);
             Console.Write(errorMessage);
             input = Console.ReadLine();
             if (_userLogic.IsValidFirstName(input))
@@ -82,9 +80,7 @@ public static class Register
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("Enter your last name");
-            Console.WriteLine("- Must be at least 2 characters long");
-            Console.WriteLine("- Enter \"Q\" to quit account creation");
+            Console.WriteLine(_userLogic.AccountCriteria["Last Name"]);
             Console.Write(errorMessage);
             input = Console.ReadLine();
             if (_userLogic.IsValidLastName(input))
@@ -109,10 +105,7 @@ public static class Register
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("Enter your email");
-            Console.WriteLine("- Needs to be a valid email");
-            Console.WriteLine("- Has to be unused");
-            Console.WriteLine("- Enter \"Q\" to quit account creation");
+            Console.WriteLine(_userLogic.AccountCriteria["Email"]);
             Console.Write(errorMessage);
             input = Console.ReadLine().ToLower();
             if (_userLogic.EmailAlreadyExists(input))
@@ -142,10 +135,7 @@ public static class Register
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("Enter your phone number");
-            Console.WriteLine("- Has to be a valid phone number");
-            Console.WriteLine("- Optionally starting with +");
-            Console.WriteLine("- Enter \"Q\" to quit account creation");
+            Console.WriteLine(_userLogic.AccountCriteria["Phone Number"]);
             Console.Write(errorMessage);
             input = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(input) && _userLogic.IsValidPhoneNumber(input))
@@ -170,10 +160,7 @@ public static class Register
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("Enter your date of birth");
-            Console.WriteLine("- In the format dd-MM-yyyy");
-            Console.WriteLine("- Has to be in the range of 0-150 years");
-            Console.WriteLine("- Enter \"Q\" to quit account creation");
+            Console.WriteLine(_userLogic.AccountCriteria["Date of Birth"]);
             Console.Write(errorMessage);
             input = Console.ReadLine();
             if (!string.IsNullOrEmpty(input) && _userLogic.IsValidDateOfBirth(input))

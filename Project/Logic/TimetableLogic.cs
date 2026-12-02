@@ -61,6 +61,14 @@ public class TimetableLogic
                         modelsToReturn.Add(model);
                     }
                 break;
+                case 2: 
+                    if (reservationCount < 300)
+                    {
+                        modelsToReturn.Add(model);
+                    }
+                break;
+
+
             }
 
         }

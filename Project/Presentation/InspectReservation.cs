@@ -28,9 +28,16 @@ public class InspectReservation
 
         Console.WriteLine("== Seats ==");
         string seatInfo = "";
+        
+        MovieRoom movieRoom = timetable.RoomNumber switch
+        {
+           1 => new SeatRoomA(),
+           2 => new SeatRoomB(),
+        };
+
         foreach (var item in seats)
         {
-            var result = SeatRoomA.GetSeatInfo(item);
+            var result = movieRoom.GetSeatInfo(item);
             if (result != null)
             {
                 (int row, int col) = ((int, int))result;

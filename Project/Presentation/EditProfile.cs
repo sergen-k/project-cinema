@@ -60,9 +60,7 @@ public static class EditProfile
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("Enter your new first name");
-            Console.WriteLine("- Must be at least 2 characters long");
-            Console.WriteLine("- Enter \"Q\" to quit editing");
+            Console.WriteLine(_userLogic.AccountCriteria["First Name"]);
             Console.Write(errorMessage);
             input = Console.ReadLine();
             if (_userLogic.IsValidFirstName(input))
@@ -87,9 +85,7 @@ public static class EditProfile
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("Enter your new last name");
-            Console.WriteLine("- Must be at least 2 characters long");
-            Console.WriteLine("- Enter \"Q\" to quit editing");
+            Console.WriteLine(_userLogic.AccountCriteria["Last Name"]);
             Console.Write(errorMessage);
             input = Console.ReadLine();
             if (_userLogic.IsValidLastName(input))
@@ -114,10 +110,7 @@ public static class EditProfile
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("Enter your new email");
-            Console.WriteLine("- Needs to be a valid email");
-            Console.WriteLine("- Has to be unused");
-            Console.WriteLine("- Enter \"Q\" to quit editing");
+            Console.WriteLine(_userLogic.AccountCriteria["Email"]);
             Console.Write(errorMessage);
             input = Console.ReadLine().ToLower();
             if (!string.IsNullOrWhiteSpace(input)
@@ -144,10 +137,7 @@ public static class EditProfile
         while (true)
         {
             Console.Clear();
-            Console.WriteLine("Enter your new phone number");
-            Console.WriteLine("- Has to be a valid phone number");
-            Console.WriteLine("- Optionally starting with +");
-            Console.WriteLine("- Enter \"Q\" to quit editing");
+            Console.WriteLine(_userLogic.AccountCriteria["Phone Number"]);
             Console.Write(errorMessage);
             input = Console.ReadLine();
             if (!string.IsNullOrWhiteSpace(input) && _userLogic.IsValidPhoneNumber(input))

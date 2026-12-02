@@ -3,6 +3,7 @@ using System.Text;
 public static class InspectMovie
 {
     private static EventTimetableLogic _eventTimetableLogic = new();
+    private static UserLogic _userLogic = new();
     private static List<OptionBase> _options = new();
     public static void Start(MovieModel movie, EventModel? eventModel)
     {
@@ -46,7 +47,7 @@ public static class InspectMovie
             movieInfo.AppendLine();
             movieInfo.AppendLine($"To reserve you need to be logged in.");
         }
-        else if (!MovieLogic.IsOfAge(movie))
+        else if (!MovieLogic.IsOfAge(movie, _userLogic.UserAge(UserLogic.CurrentAccount)))
         {
             movieInfo.AppendLine();
             movieInfo.AppendLine($"To reserve you need to be at least {movie.AgeLimit}!");
@@ -62,7 +63,7 @@ public static class InspectMovie
         
         _options.Add(new InfoOption(MovieInfo(movie, eventModel)));
 
-        if (MovieLogic.IsOfAge(movie))
+        if (MovieLogic.IsOfAge(movie, _userLogic.UserAge(UserLogic.CurrentAccount)))
         {
             _options.Add(new SelectOption("Reserve"));
         }

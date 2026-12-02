@@ -63,20 +63,7 @@ public class MovieLogic
     }
 
 
-    public static bool IsOfAge(MovieModel movie)
-    {
-        if (UserLogic.IsLoggedIn())
-        {
-            DateTime today = DateTime.Today;
-            DateTime birthdate = UserLogic.CurrentAccount.HumanReadableDateOfBirth;
-
-            int age = DateTime.Today.Year-birthdate.Year;
-            if (today < birthdate.AddYears(age)) {age--;}
-            
-            if (age >= movie.AgeLimit){return true;}
-        }
-        return false;
-    }
+    public static bool IsOfAge(MovieModel movie, int age) => age >= movie.AgeLimit;
 
     public MovieModel Select(int id)
     {

@@ -8,13 +8,21 @@ using System.Text.RegularExpressions;
 //This class is not static so later on we can use inheritance and interfaces
 public class UserLogic
 {
+    public Dictionary<string, string> AccountCriteria = new()
+    {
+        {"First Name","Enter first name\n- Must be at least 2 characters long\n- Enter \"Q\" to quit editing"},
+        {"Last Name","Enter last name\n- Must be at least 2 characters long\n- Enter \"Q\" to quit editing"},
+        {"Email","Enter email\n- Needs to be a valid email\n- Has to be unused\n- Enter \"Q\" to quit editing"},
+        {"Phone Number","Enter phone number\n- Has to be a valid phone number\n- Optionally starting with +\n- Enter \"Q\" to quit editing"},
+        {"Date of Birth", "Enter date of birth\n- In the format dd-MM-yyyy\n- Has to be in the range of 0-150 years\n- Enter \"Q\" to quit account creation"}
+    };
 
     //Static properties are shared across all instances of the class
     //This can be used to get the current logged in account from anywhere in the program
     //private set, so this can only be set by the class itself
     public static UserModel? CurrentAccount { get; private set; }
     private UserAccess _userAccess = new UserAccess();
-    
+
     public static bool IsLoggedIn() => CurrentAccount != null;
 
     public UserModel? CheckLogin(string email, string password)
@@ -29,7 +37,7 @@ public class UserLogic
         return null;
     }
 
-     // Source - https://stackoverflow.com/a/17001289
+    // Source - https://stackoverflow.com/a/17001289
     // Posted by Dmitrii Bychenko, modified by community. See post 'Timeline' for change history
     // Retrieved 2026-10-27, License - CC BY-SA 4.0
 
@@ -62,7 +70,7 @@ public class UserLogic
         CurrentAccount = null;
     }
 
-        public bool IsValidEmail(string email)
+    public bool IsValidEmail(string email)
     {
         string pattern = @"^[^@\s]+@[^@\s]+\.[^@\s]+$";
         return Regex.IsMatch(email, pattern);
@@ -135,7 +143,7 @@ public class UserLogic
     {
         _userAccess.Write(user);
     }
-        public void UpdateUser(UserModel user)
+    public void UpdateUser(UserModel user)
     {
         _userAccess.Update(user);
     }
@@ -154,5 +162,20 @@ public class UserLogic
     public List<UserModel> SelectAll()
     {
         return _userAccess.SelectAll();
+    }
+
+    public UserModel SelectAllById(int id)
+    {
+        return _userAccess.SelectAllById(id);
+    }
+
+    public int UserAge(UserModel user)
+    {
+        DateTime today = DateTime.Today;
+        DateTime birthdate = user.HumanReadableDateOfBirth;
+
+        int age = DateTime.Today.Year - birthdate.Year;
+        if (today < birthdate.AddYears(age)) { age--; }
+        return age;
     }
 }

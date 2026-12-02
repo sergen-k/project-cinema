@@ -216,8 +216,7 @@ public static class AdminEventsPanel
 
         if (chosen == -1)
             return;
-
-        // index 0 is the InfoOption header, so events are shifted by 1
+ 
         EventModel selectedEvent = eventLogic.SelectAllById((int)events[chosen - 1].Id);
 
         if (selectedEvent == null)
@@ -366,8 +365,7 @@ public static class AdminEventsPanel
 
         if (chosenMovie == -1)
             return;
-
-        // index 0 is the InfoOption header, so movies are shifted by 1
+ 
         MovieModel selectedMovie = movieLogic.Select((int)movieIds[chosenMovie - 1]);
 
         List<TimetableModel> movieTimetables =

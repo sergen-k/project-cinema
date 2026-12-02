@@ -39,10 +39,10 @@ public class SearchableMenu : ScrollableMenu
         // search field
         _displayedOptions.Add(new InfoOption(""));
         _displayedOptions.Add(_searchOption);
-        _displayedOptions.Add(new InfoOption(""));
 
         if (_queriedList.Count == 0) 
         {
+            _displayedOptions.Add(new InfoOption(""));
             _displayedOptions.Add(new InfoOption("Nothing found!"));
             _displayedOptions.Add(new InfoOption(""));
         }

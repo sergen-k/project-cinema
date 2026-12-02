@@ -1,6 +1,6 @@
 public class SeatSelection
 {
-    const string Red = "\u001b[31m";
+    const string Purple = "\u001b[38;2;250;0;221m";
     const string Normal = "\u001b[38;2;80;128;191m";
     const string Premium = "\u001b[38;2;240;153;80m";
 
@@ -17,14 +17,34 @@ public class SeatSelection
     private int cursorX = 2;
     private int cursorY = 0;
 
+    List<SeatModel> filledSeats = [];
+
+
     private List<SeatModel> toReserve = [];
 
-    public List<SeatModel> Start(TimetableModel timetableModel, int amountToReserve, EventModel eventModel)
+    private readonly MovieRoom MovieRoom;
+    private TimetableModel timeslot;
+
+    private EventModel eventModel;
+
+    private readonly int AmountToReserve;
+
+
+    public SeatSelection(TimetableModel timetableModel, MovieRoom movieRoom, int amountToReserve, EventModel events)
+    {
+        MovieRoom = movieRoom;
+        AmountToReserve = amountToReserve;
+        timeslot = timetableModel;
+        eventModel = events;
+    }
+
+
+    public List<SeatModel> Start()
     {
 
         // make a roomA
         // get the already reserved seats
-        List<SeatModel> filledSeats = _seatLogic.SelectOrderedSeatsForViewing(timetableModel);
+        filledSeats = _seatLogic.SelectOrderedSeatsForViewing(timeslot);
 
         while (true)
         {
@@ -36,18 +56,17 @@ public class SeatSelection
             Console.WriteLine(DrawAuditorium(filledSeats, toReserve));
 
             double totalPrice = toReserve.Sum(x => x.SeatCost);
-            Console.WriteLine($"Room: {timetableModel.RoomNumber}");
+            Console.WriteLine($"Room: {timeslot.RoomNumber}");
             Console.WriteLine($"Total price: {totalPrice:F2}");
-            Console.WriteLine($"{toReserve.Count} / {amountToReserve}");
+            Console.WriteLine($"{toReserve.Count} / {AmountToReserve}");
             var keypress = Console.ReadKey().Key;
 
             // values to clamp the cursor in
-            int rowOffset = SeatRoomA.pattern[cursorY];
-            int amountOfSeatsInRow = SeatRoomA.seatArrangements[cursorY].Count;
-            (int yMin, int yMax) = SeatRoomA.yClamps[cursorX];
+            int rowOffset = MovieRoom.pattern[cursorY];
+            int amountOfSeatsInRow = MovieRoom.seatArrangements[cursorY].Length;
+            (int yMin, int yMax) = MovieRoom.yClamps[cursorX];
 
-            // TODO: move this code for the cusor into the SeatRoomA class an move auditorium there
-            SeatModel? model = getSeat(SeatRoomA.seatArrangements);
+            SeatModel? model = getSeat();
             switch (keypress)
             {
                 case ConsoleKey.RightArrow:
@@ -63,7 +82,7 @@ public class SeatSelection
                     cursorY = Math.Clamp(cursorY + 1, yMin, yMax);
                     break;
                 case ConsoleKey.Enter:
-                    if (model is SeatModel model1 && !filledSeats.Any(x => x.Id == model1.Id) && !toReserve.Any(x => x.Id == model1.Id) && toReserve.Count < amountToReserve)
+                    if (model is SeatModel model1 && CanAddChair(model1))
                     {
                         toReserve.Add(model1);
                     }
@@ -76,7 +95,7 @@ public class SeatSelection
                     }
                     break;
                 case ConsoleKey.Y:
-                    if (toReserve.Count == amountToReserve)
+                    if (toReserve.Count == AmountToReserve)
                     {
                         Console.Clear();
                         bool confirmed = ConfirmationMenu(eventModel);
@@ -99,7 +118,17 @@ public class SeatSelection
         }
     }
 
+    private bool CanAddChair(SeatModel seatModel)
+    {
+        bool isDisplayFresh = _seatLogic.IsSeatReserved(timeslot, seatModel) == filledSeats.Any(x => x.Id == seatModel.Id); 
+        if (!isDisplayFresh)
+        {
+           filledSeats = _seatLogic.SelectOrderedSeatsForViewing(timeslot); 
+        }
 
+        return !_seatLogic.IsSeatReserved(timeslot, seatModel) &&
+                        !toReserve.Any(x => x.Id == seatModel.Id) && toReserve.Count < AmountToReserve;
+    }
 
     public bool ConfirmationMenu(EventModel eventModel)
     {
@@ -109,7 +138,7 @@ public class SeatSelection
         string confirmationMessage = "Are you sure you want to reserve the seats:\n";
         foreach (var item in toReserve)
         {
-            var result = SeatRoomA.GetSeatInfo(item);
+            var result = MovieRoom.GetSeatInfo(item);
             if (result != null)
             {
                 (int row, int col) = ((int, int))result;
@@ -128,7 +157,7 @@ public class SeatSelection
             }
         }
         if (eventModel != null)
-            confirmationMessage += $"{toReserve.Count} x {eventModel.Name}, Price: €{eventModel.Cost*toReserve.Count:F2}\n";
+            confirmationMessage += $"{toReserve.Count} x {eventModel.Name}, Price: €{eventModel.Cost * toReserve.Count:F2}\n";
 
         double totalPrice = toReserve.Sum(x => x.SeatCost);
         if (eventModel != null)
@@ -148,12 +177,12 @@ public class SeatSelection
     {
         string finalResult = "";
         int rowNumber = 0;
-        foreach (List<SeatModel> row in SeatRoomA.seatArrangements)
+        foreach (SeatModel[] row in MovieRoom.seatArrangements)
         {
             string mainSeat = "";
             string chair = "";
 
-            int rowOffset = SeatRoomA.pattern[rowNumber];
+            int rowOffset = MovieRoom.pattern[rowNumber];
 
 
             for (int i = 0; i < rowOffset; i++) mainSeat += "     ";
@@ -171,8 +200,8 @@ public class SeatSelection
                 else
                     if (filledSeats.Any(x => x.Id == seatModel.Id))
                     {
-                        mainSeat += $"  {Red}█{Reset}  ";
-                        chair += $"  {Red}-{Reset}  ";
+                        mainSeat += $"  {Purple}█{Reset}  ";
+                        chair += $"  {Purple}-{Reset}  ";
 
                     }
                     else if (toReserve.Any(x => x.Id == seatModel.Id))
@@ -222,11 +251,11 @@ public class SeatSelection
         return finalResult;
     }
 
-    private SeatModel? getSeat(List<List<SeatModel>> seats)
+    private SeatModel? getSeat()
     {
         try
         {
-            return seats[cursorY][cursorX - SeatRoomA.pattern[cursorY]];
+            return MovieRoom.seatArrangements[cursorY][cursorX - MovieRoom.pattern[cursorY]];
         }
         catch (ArgumentOutOfRangeException)
         {
