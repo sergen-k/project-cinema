@@ -12,8 +12,8 @@ public class ReservationAccess : IDataAccess<ReservationModel>
 
     private long Today = new DateTimeOffset(DateTime.Today).ToUnixTimeSeconds();
 
-    private static long monthAgo = new DateTimeOffset(DateTime.Today.AddMonths(-1)).ToUnixTimeSeconds();
-    private long weekAgo = new DateTimeOffset(DateTime.Today.AddDays(-7)).ToUnixTimeSeconds();
+    private static long MonthAgo = new DateTimeOffset(DateTime.Today.AddMonths(-1)).ToUnixTimeSeconds();
+    private long WeekAgo = new DateTimeOffset(DateTime.Today.AddDays(-7)).ToUnixTimeSeconds();
 
     private static long Yesterday = new DateTimeOffset(DateTime.Today.AddDays(-1)).ToUnixTimeSeconds();
 
@@ -80,7 +80,7 @@ public class ReservationAccess : IDataAccess<ReservationModel>
 
     public double GetTotalCostYesterday(MovieModel movie)
     {
-        string sql = $"Select SUM(Reservation.TotalCost) FROM {Table} JOIN TimeTable ON Reservation.movieShowingID = Timetable.id  Where Timetable.movieid = @id AND Timetable.startTime > @yesterday";
+        string sql = $"Select COALESCE(SUM(Reservation.TotalCost), 0) FROM {Table} JOIN TimeTable ON Reservation.movieShowingId = Timetable.id  Where Timetable.movieid = @id AND Timetable.startTime > @yesterday";
         return _connection.QuerySingle<double>(sql, new
         {
             id = movie.Id,
@@ -92,17 +92,71 @@ public class ReservationAccess : IDataAccess<ReservationModel>
 
     public double GetTotalCostBetweenTwoDates(MovieModel movie, long startTime, long endTime)
     {
-        string sql = $"SELECT COALESE(sum(Reservation.Totalcost), 0) FROM {Table} JOIN Timetable ON Reservation.movieShowingID = Timetable.id WHERE Timetable.movieid = @id AND Timetable.startTime > @startDate AND Timetable.startTime < @endDate";
-        return _connection.QuerySingle<double>(sql, new { id = movie.Id, startDate = startTime , endDate = endTime });
+        string sql = $"SELECT COALESCE(sum(Reservation.Totalcost), 0) FROM {Table} JOIN Timetable ON Reservation.movieShowingId = Timetable.id WHERE Timetable.movieid = @id AND Timetable.startTime > @startDate AND Timetable.startTime < @endDate";
+        return _connection.QuerySingle<double>(sql, new { id = movie.Id, startDate = startTime, endDate = endTime });
     }
 
-    // public double GetTotalCostPastMonth(MovieModel movie)
-    // {
-    //     string sql = $"SELECT COALESE(sum(Reservation.Totalcost))"
-    // }
+    public double GetTotalCostPastWeek(MovieModel movie)
+    {
+        string sql = $"SELECT COALESCE(sum(Reservation.Totalcost), 0) FROM {Table} JOIN Timetable ON Reservation.movieShowingId = Timetable.id WHERE Timetable.movieid = @id  AND Timetable.startTime >= @weekAgo AND Timetable.startTime <= @today";
+
+        return _connection.QuerySingle<double>(sql, new { id = movie.Id, weekAgo = WeekAgo, today = Today});
+    }
+     
+
+     
+    public double GetTotalCostPastMonth(MovieModel movie)
+    {
+        string sql = $"SELECT COALESCE(sum(Reservation.Totalcost), 0) FROM {Table} JOIN Timetable ON Reservation.movieShowingId = Timetable.id WHERE Timetable.movieid = @id  AND Timetable.startTime >= @monthAgo AND Timetable.startTime <= @today";
+
+        return _connection.QuerySingle<double>(sql, new { id = movie.Id, monthAgo = MonthAgo, today = Today});
+    }
+
+   public double GetTotalCostBeforeDate(MovieModel movie, long Date)
+{
+    string sql = $"SELECT COALESCE(sum(Reservation.Totalcost), 0) FROM {Table} JOIN Timetable ON Reservation.movieShowingId = Timetable.id WHERE Timetable.movieid = @id AND Timetable.startTime < @date";
+
+    return _connection.QuerySingle<double>(sql, new { id = movie.Id, date = Date });
+}
 
 
+    public double GetTotalCostAfterDate(MovieModel movie, long Date)
+{
+    long dayAfter = Date + 86400;
+    string sql = $"SELECT COALESCE(sum(Reservation.Totalcost), 0) FROM {Table} JOIN Timetable ON Reservation.movieShowingId = Timetable.id WHERE Timetable.movieid = @id AND Timetable.startTime >= @dayAfter";
 
+    return _connection.QuerySingle<double>(sql, new { id = movie.Id, dayAfter = dayAfter });
+}
+
+
+    
+    public double GetTotalCostOnDate(MovieModel movie, long Date)
+{
+    long dayAfter = Date + 86400;
+    string sql = $"SELECT COALESCE(sum(Reservation.Totalcost), 0) FROM {Table} JOIN Timetable ON Reservation.movieShowingId = Timetable.id WHERE Timetable.movieid = @id AND Timetable.startTime >= @date AND Timetable.startTime < @dayAfter";
+
+    return _connection.QuerySingle<double>(sql, new { id = movie.Id, date = Date, dayAfter = dayAfter });
+}
+
+
+public double GetTotalCostByTimetable(TimetableModel timetable)
+{
+    string sql = $"SELECT COALESCE(SUM(Reservation.Totalcost), 0) FROM {Table} WHERE Reservation.movieShowingId = @id";
+
+    return _connection.QuerySingle<double>(sql, new { id = timetable.Id });
+}
+
+
+public double GetTotalCostByEvent(EventModel ev)
+{
+    string sql = $@"SELECT COALESCE(SUM(Reservation.Totalcost), 0)
+                    FROM {Table}
+                    JOIN EventTimetable ON Reservation.movieShowingId = EventTimetable.TimetableId
+                    WHERE EventTimetable.EventId = @id";
+
+    return _connection.QuerySingle<double>(sql, new { id = ev.Id });
+}
+    
 
 
     public void Delete(ReservationModel reservation)
@@ -110,4 +164,7 @@ public class ReservationAccess : IDataAccess<ReservationModel>
         string sql = $"DELETE FROM {Table} WHERE id = @Id";
         _connection.Execute(sql, new { Id = reservation.Id });
     }
+
+
+
 }

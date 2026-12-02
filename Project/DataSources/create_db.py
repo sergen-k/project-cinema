@@ -323,6 +323,26 @@ CREATE TABLE EventTimetable (
 );
 """
 
+create_parking_table = """
+CREATE TABLE IF NOT EXISTS Parking (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Type INTEGER NOT NULL,
+    Cost REAL NOT NULL
+);
+"""
+
+create_parking_reservation_table = """
+CREATE TABLE IF NOT EXISTS ParkingReservation (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ParkingId INTEGER NOT NULL,
+    UserId INTEGER NOT NULL,
+    StartTime INTEGER NOT NULL,
+    EndTime INTEGER NOT NULL,
+    TotalCost REAL NOT NULL,
+    FOREIGN KEY (ParkingId) REFERENCES Parking(id),
+    FOREIGN KEY (UserId) REFERENCES User(id)
+);
+"""
 timetable_insert = """
 INSERT INTO Timetable (startTime, endTime, movieId, roomNumber) VALUES (strftime('%s' , 'now', '+14 days'), strftime('%s' , 'now', '+14 days', '+2 hours'), 1, 1)
 """
@@ -361,6 +381,8 @@ con.execute(create_seat_order_table)
 con.execute(create_user_table)
 con.execute(insert_admin)
 con.execute(create_consumable_table)
+con.execute(create_parking_table)
+con.execute(create_parking_reservation_table)
 con.executescript(insert_default_consumable)
 con.execute(create_consumable_order_table)
 con.execute(create_event_table)

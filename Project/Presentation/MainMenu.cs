@@ -60,9 +60,13 @@ static class MainMenu
                     break;
 
 
+                case "Reserve Parking Spot":
+                   ReserveParkingSpot.Start();
+                break;
+
+
                 case "Finances":
                     Finances.Start();
-                    Console.WriteLine("hello");
                    break;
 
                 case "Edit Profile":
@@ -127,6 +131,7 @@ static class MainMenu
             _options.Add(new SelectOption("Log Out"));
             _options.Add(new SelectOption("View Reservations"));
             _options.Add(new SelectOption("Edit Profile"));
+            _options.Add(new SelectOption("Reserve Parking Spot"));
         }
 
         _options.Add(new SelectOption("About Us"));
