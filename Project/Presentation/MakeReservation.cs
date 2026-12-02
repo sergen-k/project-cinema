@@ -201,10 +201,6 @@ public static class MakeReservation
 
             ProcessPayment.ShowPaymentSuccess(paymentNumber, totalAmount);
 
-            Console.WriteLine();
-            Console.WriteLine("Press enter to return.");
-            Console.ReadLine();
-
             Console.CursorVisible = false;
         }
 

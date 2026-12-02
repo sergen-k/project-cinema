@@ -5,6 +5,8 @@ using System.Globalization;
 public class TimetableLogic
 {
     private readonly TimetableAccess _timeTableAccess = new();
+
+    private static readonly TimeSpan CleanupTime = TimeSpan.FromMinutes(30);
     public TimetableModel Select(int id)
     {
         return _timeTableAccess.SelectAllById(id);
@@ -18,16 +20,17 @@ public class TimetableLogic
         {
             if (screening.Id == excludeTimetableId) continue;
 
-            bool overlaps = startTime < screening.HumanReadableEndtime && screening.HumanReadableStartTime < endTime;
+            bool overlaps = startTime < screening.HumanReadableEndtime + CleanupTime && screening.HumanReadableStartTime < endTime + CleanupTime;
             if (overlaps) return true;
         }
 
         return false;
     }
-    public bool IsWithinAllowedSchedulingWindow(DateTime startTime)
-    {
-        return startTime >= DateTime.Now && startTime <= DateTime.Now.AddDays(14);
-    }
+    
+    // public bool IsWithinAllowedSchedulingWindow(DateTime startTime)
+    // {
+    //     return startTime >= DateTime.Now && startTime <= DateTime.Now.AddDays(14);
+    // }
 
     public void ScheduleScreening(TimetableModel timetable)
     {
