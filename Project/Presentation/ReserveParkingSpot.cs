@@ -4,14 +4,14 @@ public static class ReserveParkingSpot
 
   public static void Start()
   {
-    List<OptionBase> _options = new();
-    Console.Clear();
-    long UserId = UserLogic.CurrentAccount.Id;
+    
 
 
     while (true)
     {
-
+     List<OptionBase> _options = new();
+    Console.Clear();
+    long UserId = UserLogic.CurrentAccount.Id;
 
       _options.Add(new SelectOption("Reserve a parking spot"));
       _options.Add(new SelectOption("See my parking reservations"));
@@ -46,6 +46,7 @@ public static class ReserveParkingSpot
     string strStart;
     while (true)
     {
+    
       Console.Clear();
       Console.WriteLine("Start date (dd-MM-yyyy):");
       strStart = Console.ReadLine();
@@ -55,6 +56,7 @@ public static class ReserveParkingSpot
 
       Console.WriteLine("Invalid date. Press any key to try again.");
       Console.ReadKey(true);
+      return;
     }
 
     string strEnd;

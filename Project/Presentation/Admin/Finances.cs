@@ -9,7 +9,7 @@ public class Finances
 
   public static void Start()
   {
-    List<OptionBase> _options = new();
+    
     // make it a scrollable menu and have it not display duplicates. 
 
     // then have it  show the combined Cost of all the Timetables of that movie id. 
@@ -17,6 +17,7 @@ public class Finances
     // then have the option to group it by year,month,day,week, between  2 dates, and an after 1 date. 
     while (true)
     {
+      List<OptionBase> _options = new();
 
       _options.Add(new SelectOption("Track Movie Total Revenue"));
       _options.Add(new SelectOption("track All Movies"));
