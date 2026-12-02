@@ -63,20 +63,11 @@ public class MovieTest
     {
         MovieModel movieModel = new(1, "test", "blah", "ddf", "test", 16, 120.0);
 
-        UserModel adult = new();
-        adult.DateOfBirth = ((DateTimeOffset)DateTime.Today.AddYears(-19)).ToUnixTimeSeconds();
 
-        UserLogic.ChangeAccount(adult);
-
-        bool result = MovieLogic.IsOfAge(movieModel);
+        bool result = MovieLogic.IsOfAge(movieModel, 18);
         Assert.AreEqual(true, result);
 
-        UserModel child = new();
-        child.DateOfBirth = ((DateTimeOffset)DateTime.Today.AddYears(-10)).ToUnixTimeSeconds();
-
-        UserLogic.ChangeAccount(child);
-
-        bool result2 = MovieLogic.IsOfAge(movieModel);
+        bool result2 = MovieLogic.IsOfAge(movieModel, 14);
         Assert.AreEqual(false, result2);
     }
 

@@ -8,7 +8,7 @@ public sealed class Test1
 
 
     [DataTestMethod]
-    [DataRow("kevin@kevin.nl", "kevin")]
+    [DataRow("admin@cinema.nl", "")]
     public void LoginValidCredentials(string? m, string? p)
     {
         // arrange

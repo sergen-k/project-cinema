@@ -69,8 +69,6 @@ public class SeatAccess : IDataAccess<SeatModel>
                         AND
                         Reservation.movieShowingId = @Timeslot";
 
-
-
         return _connection.ExecuteScalar<int>(sql, new { Timeslot = timeslot.Id, Seat = seat.Id }) != 0;
     }
 }
