@@ -59,18 +59,4 @@ public class SeatAccess : IDataAccess<SeatModel>
         string sql = $"DELETE FROM {Table} WHERE id = @Id";
         _connection.Execute(sql, new { Id = Seat.Id });
     }
-
-    public bool IsSeatReserved(TimetableModel timeslot, SeatModel seat)
-    {
-        string sql = @"select count(*) from SeatOrder
-                        INNER JOIN Reservation on reservationId = Reservation.id
-                        WHERE 
-                        seatId = @Seat
-                        AND
-                        Reservation.movieShowingId = @Timeslot";
-
-
-
-        return _connection.ExecuteScalar<int>(sql, new { Timeslot = timeslot.Id, Seat = seat.Id }) != 0;
-    }
 }
