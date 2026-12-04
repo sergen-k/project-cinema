@@ -29,7 +29,7 @@ public static class ReserveParkingSpot
            ReserveSpot(UserId);
           break;
         case "See my parking reservations":
-          //ShowMyReservations(userId);
+          // laat mijn scherm zien met mijn parking reservations
           break;
       }
 
@@ -42,8 +42,9 @@ public static class ReserveParkingSpot
     ParkingReservationLogic logic = new();
     ReservationLogic dateLogic = new();
 
-
-    string strStart;
+     
+    string strStart; 
+    // zorg voor een date een start tijd en een eind tijd 
     while (true)
     {
     
@@ -54,9 +55,8 @@ public static class ReserveParkingSpot
       if (dateLogic.CheckDate(strStart))
         break;
 
-      Console.WriteLine("Invalid date. Press any key to try again.");
-      Console.ReadKey(true);
-      return;
+      Console.WriteLine("Invalid date.");
+     
     }
 
     string strEnd;
@@ -69,12 +69,27 @@ public static class ReserveParkingSpot
       if (dateLogic.CheckDate(strEnd))
         break;
 
-      Console.WriteLine("Invalid date. Press any key to try again.");
-      Console.ReadKey(true);
+      Console.WriteLine("Invalid date");
+      
     }
 
     long start = dateLogic.ConvertStringDateIntoUnix(strStart);
     long end = dateLogic.ConvertStringDateIntoUnix(strEnd) + 86400;
+
+
+   while (true)
+    {
+       // vraag aan de user voor een kenteken
+
+       Console.Clear();
+       Console.WriteLine("enter ur licsense plate");
+       string licsensePlate = Console.ReadLine();
+
+       //
+
+
+    }
+   
 
 
   }

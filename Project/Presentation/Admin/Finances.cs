@@ -71,12 +71,12 @@ public class Finances
 
           if (rankingChoice == 0)
           {
-
+           // hoogst naar laagst met gebruik van een lambda 
             rankedMovies.Sort((a, b) => b.Revenue.CompareTo(a.Revenue));
           }
           else
           {
-
+           // laagst naar hoogst met gebruik van een lambda
             rankedMovies.Sort((a, b) => a.Revenue.CompareTo(b.Revenue));
           }
 
@@ -301,8 +301,7 @@ public class Finances
             double TotalBefore = reservationLogic.GetTotalCostByMovieBeforeDate(selectedMovie, BeforeDate);
 
             Console.Clear();
-            Console.WriteLine($"the total money from the movie {selectedMovie.Title} before {StrBeforeDate} is €{TotalBefore:F2}");
-            Console.WriteLine("\nPress any key to go back.");
+            Console.WriteLine($"the total money from the movie {selectedMovie.Title} before {StrBeforeDate} is €{TotalBefore}");
             Console.ReadKey(true);
             break;
 
@@ -327,7 +326,7 @@ public class Finances
             double TotalSpecific = reservationLogic.GetTotalCostByMovieOnDate(selectedMovie, SpecificDate);
 
             Console.Clear();
-            Console.WriteLine($"the total money from the movie {selectedMovie.Title} on {StrSpecificDate} is €{TotalSpecific:F2}");
+            Console.WriteLine($"the total money from the movie {selectedMovie.Title} on {StrSpecificDate} is €{TotalSpecific}");
             Console.ReadKey(true);
             break;
         }
@@ -401,7 +400,7 @@ public class Finances
       
 
       Console.Clear();
-      Console.WriteLine($"Revenue of this screening of {selectedMovie.Title}: €{total:F2}");
+      Console.WriteLine($"Revenue of this screening of {selectedMovie.Title}: €{total}");
   
       Console.ReadKey(true);
     }
@@ -417,9 +416,9 @@ public static void EventFinances()
   List<EventModel> events = eventLogic.SelectAll();
   List<OptionBase> eventOptions = new();
 
-  foreach (EventModel ev in events)
+  foreach (EventModel e in events)
   {
-    eventOptions.Add(new ScrollOption(ev.Name));
+    eventOptions.Add(new ScrollOption(e.Name));
   }
 
   SearchableMenu eventMenu = new();
@@ -434,7 +433,7 @@ public static void EventFinances()
     double total = reservationLogic.GetTotalCostByEvent(selectedEvent);
 
     Console.Clear();
-    Console.WriteLine($"Total revenue of event {selectedEvent.Name}: €{total:F2}");
+    Console.WriteLine($"Total revenue of event {selectedEvent.Name}: €{total}");
     Console.ReadKey(true);
   }
 

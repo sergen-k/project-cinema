@@ -149,11 +149,8 @@ public double GetTotalCostByTimetable(TimetableModel timetable)
 
 public double GetTotalCostByEvent(EventModel ev)
 {
-    string sql = $@"SELECT COALESCE(SUM(Reservation.Totalcost), 0)
-                    FROM {Table}
-                    JOIN EventTimetable ON Reservation.movieShowingId = EventTimetable.TimetableId
-                    WHERE EventTimetable.EventId = @id";
-
+    string sql = $@"SELECT COALESCE(SUM(Reservation.Totalcost), 0)   FROM {Table}   JOIN EventTimetable ON Reservation.movieShowingId = EventTimetable.TimetableId   WHERE EventTimetable.EventId = @id";
+                  
     return _connection.QuerySingle<double>(sql, new { id = ev.Id });
 }
     
