@@ -18,6 +18,7 @@ public static class EditProfile
             _options.Add(new SelectOption($"Last Name: {currentUser.LastName}"));
             _options.Add(new SelectOption($"Email: {currentUser.Email}"));
             _options.Add(new SelectOption($"Phone Number: {currentUser.PhoneNumber}"));
+            _options.Add(new SelectOption($"Change PassWord ******"));
             menu.SetOptions(_options);
             int choice = menu.SelectOption();
 
@@ -47,6 +48,28 @@ public static class EditProfile
                     if (newPhoneNumber != null)
                         currentUser.PhoneNumber = newPhoneNumber;
                     break;
+
+
+                case 5:
+                UserLogic userLogic = new();
+                Console.WriteLine("What is your Password");
+                string FirstAnswer = Console.ReadLine();
+                Console.WriteLine("confirm Password");
+                string ConfirmAnswer = Console.ReadLine();
+                
+
+             if (FirstAnswer == ConfirmAnswer && userLogic.GetHashedPassword(currentUser.Id) == UserLogic.sha256_hash(ConfirmAnswer)){
+                        
+                        
+                    }
+
+                //vraag aan de gebruiker om zijn password in te vullen niet laten weten als het goed is
+
+                //daarna  vraag je om het nog een keer in te vullen. daarna kom je in een andere method die vraagt om een nieuwe password in te vullen
+
+
+                
+                break;
             }
             _userLogic.UpdateUser(currentUser);
         }
