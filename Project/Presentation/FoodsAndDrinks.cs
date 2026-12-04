@@ -6,148 +6,57 @@ public static class FoodsAndDrinks
     {
         ConsumablesLogic logic = new ConsumablesLogic();
 
-        List<ConsumableModel> allConsumables = logic.GetAll();
+        List<ConsumableModel> consumables = logic.GetAll();
 
-        // Organise products by category
-        List<ConsumableModel> consumables = new List<ConsumableModel>();
-
-        string[] categories = { "Food", "Drinks", "Combos" };
-
-        foreach (string category in categories)
-        {
-            foreach (ConsumableModel item in allConsumables)
-            {
-                if (IsInCategory(item.Category, category))
-                {
-                    consumables.Add(item);
-                }
-            }
-        }
-
-        if (consumables.Count == 0)
-        {
-            Console.WriteLine("No food or drinks available.");
-            return new List<ConsumableOrderModel>();
-        }
+        string[] categories = { "Food", "Drinks", "Combos", "Extras" };
 
         while (true)
         {
             ConsoleMenu menu = new();
             _options.Clear();
 
-            _options.Add(new InfoOption("=== Foods and Drinks ==="));
+            _options.Add(new InfoOption("=== Order Consumables ==="));
 
             foreach (string category in categories)
             {
-                _options.Add(new InfoOption(""));
-                _options.Add(new InfoOption($"=== {category.ToUpper()} ==="));
-
-                bool containsConsumable = false;
-
-                foreach (var item in consumables)
-                {
-                    if (IsInCategory(item.Category, category))
-                    {
-                        _options.Add(new SelectOption($"{item.Name} - €{item.Price:F2}"));
-                        containsConsumable = true;
-                    }
-                }
-
-                if (!containsConsumable)
-                {
-                    _options.Add(new InfoOption($"No {(category == "Food" || category == "Combos" ? category.ToLower() : $"{category.ToLower()}s")} available."));
-                }
+                _options.Add(new SelectOption($"Order {category}"));
             }
 
-            _options.Add(new InfoOption(""));
             _options.Add(new SelectOption("Continue"));
 
             menu.SetOptions(_options);
             int option = menu.SelectOption();
 
-            // Return to seat ordering
+            // Return to seat selection
             if (option == -1)
             {
-                return new List<ConsumableOrderModel>() { new(-1, 0, 0, 0, 0) };
+                return new List<ConsumableOrderModel>()
+                {
+                    new(-1, 0, 0, 0, 0)
+                };
             }
 
-            // "Continue" was selected
             if (_options[option].Label == "Continue")
             {
                 int result = ReviewOrder(logic, consumables);
 
-                // Confirm order
                 if (result == 1)
                 {
-                    if (logic.GetSelectedItems().Count == 0)
-                    {
-                        return new List<ConsumableOrderModel>();
-                    }
-
                     return logic.GetSelectedItems();
                 }
 
-                // Cancel food selection
                 if (result == 2)
                 {
                     return null;
                 }
 
-                // Add more items
                 continue;
             }
 
-            // A consumable was selected
-            int quantity;
+            string selectedCategory = categories[option - 1];
 
-            ConsumableModel selectedItem = allConsumables.First(c =>
-                c.Name == _options[option].Label.Split(" - ")[0]);
-
-            while (true)
-            {
-                Console.Clear();
-                Console.WriteLine($"Selected: {selectedItem.Name} - €{selectedItem.Price:F2}");
-                Console.Write("Enter quantity: ");
-
-                if (int.TryParse(Console.ReadLine(), out quantity) && quantity > 0)
-                {
-                    break;
-                }
-
-                Console.Clear();
-                Console.WriteLine("Invalid quantity. Please enter a positive number.");
-                Pause();
-            }
-
-            logic.AddItem(selectedItem, quantity);
-
-            Console.Clear();
-            Console.WriteLine($"{quantity} x {selectedItem.Name} added successfully!");
-            Pause();
+            OrderCategory(logic, consumables, selectedCategory);
         }
-    }
-
-    // Check if a product belongs to a category
-    private static bool IsInCategory(string itemCategory, string category)
-    {
-        string value = itemCategory.Trim().ToLower();
-
-        if (category == "Food")
-        {
-            return value == "food" || value == "foods";
-        }
-
-        if (category == "Drinks")
-        {
-            return value == "drink" || value == "drinks";
-        }
-
-        if (category == "Combos")
-        {
-            return value == "combo" || value == "combos";
-        }
-
-        return false;
     }
 
     // Wait for a key press so messages stay visible before the menu redraws
@@ -168,7 +77,7 @@ public static class FoodsAndDrinks
 
         if (selectedItems.Count == 0)
         {
-            _options.Add(new InfoOption("No food or drinks selected."));
+            _options.Add(new InfoOption("No items selected."));
             return;
         }
 
@@ -193,10 +102,13 @@ public static class FoodsAndDrinks
     }
 
     // Let the user pick one of the currently selected items. Returns null when they go back.
-    private static ConsumableModel SelectItem(ConsumablesLogic logic, List<ConsumableModel> consumables)
+
+    private static ConsumableModel? SelectItem(ConsumablesLogic logic, List<ConsumableModel> consumables)
     {
         ConsoleMenu menu = new();
         _options.Clear();
+
+        List<ConsumableModel> selectedConsumables = new List<ConsumableModel>();
 
         _options.Add(new InfoOption("=== Select an Item ==="));
 
@@ -208,7 +120,10 @@ public static class FoodsAndDrinks
                 {
                     double subtotal = order.Quantity * order.UnitPrice;
 
+                    selectedConsumables.Add(item);
+
                     _options.Add(new SelectOption($"{order.Quantity} x {item.Name} - €{subtotal:F2}"));
+
                     break;
                 }
             }
@@ -222,12 +137,9 @@ public static class FoodsAndDrinks
             return null;
         }
 
-        string itemName = _options[selected].Label
-            .Split(" x ")[1]
-            .Split(" - ")[0];
-
-        return consumables.First(c => c.Name == itemName);
+        return selectedConsumables[selected - 1];
     }
+
 
     private static int ReviewOrder(ConsumablesLogic logic, List<ConsumableModel> consumables)
     {
@@ -276,7 +188,7 @@ public static class FoodsAndDrinks
                 continue;
             }
 
-            ConsumableModel selectedItem = SelectItem(logic, consumables);
+            ConsumableModel? selectedItem = SelectItem(logic, consumables);
 
             if (selectedItem == null)
             {
@@ -311,6 +223,74 @@ public static class FoodsAndDrinks
                 Console.WriteLine("Item removed!");
                 Pause();
             }
+        }
+    }
+
+    private static void OrderCategory(ConsumablesLogic logic, List<ConsumableModel> consumables, string category)
+    {
+        List<ConsumableModel> categoryItems = logic.GetByCategory(consumables, category);
+
+        while (true)
+        {
+            ConsoleMenu menu = new();
+            _options.Clear();
+
+            _options.Add(new InfoOption($"=== Order {category} ==="));
+
+            if (categoryItems.Count == 0)
+            {
+                _options.Add(new InfoOption("No products available."));
+            }
+
+            foreach (ConsumableModel item in categoryItems)
+            {
+                _options.Add(
+                    new SelectOption($"{item.Name} - €{item.Price:F2}")
+                );
+            }
+
+            menu.SetOptions(_options);
+            int option = menu.SelectOption();
+
+            if (option == -1)
+            {
+                return;
+            }
+
+            ConsumableModel selectedItem = categoryItems[option - 1];
+
+            int quantity;
+
+            while (true)
+            {
+                Console.Clear();
+
+                Console.WriteLine(
+                    $"Selected: {selectedItem.Name} - €{selectedItem.Price:F2}"
+                );
+
+                Console.Write("Enter quantity: ");
+
+                if (int.TryParse(Console.ReadLine(), out quantity)
+                    && quantity > 0)
+                {
+                    break;
+                }
+
+                Console.WriteLine(
+                    "Invalid quantity. Please enter a positive number."
+                );
+
+                Pause();
+            }
+
+            logic.AddItem(selectedItem, quantity);
+
+            Console.Clear();
+
+            Console.WriteLine($"{quantity} x {selectedItem.Name} added successfully!");
+
+            Pause();
         }
     }
 }
