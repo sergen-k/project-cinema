@@ -682,6 +682,10 @@ INSERT INTO Consumable VALUES(3,'Nachos','Food',5.5);
 INSERT INTO Consumable VALUES(4,'Cola','Drink',3.0);
 INSERT INTO Consumable VALUES(5,'Water','Drink',2.5);
 INSERT INTO Consumable VALUES(6,'Orange Juice','Drink',3.5);
+INSERT INTO Consumable VALUES(7,'Popcorn and Cola','Combo',7.0);
+INSERT INTO Consumable VALUES(8,'3D Glasses','Extras',3.0);
+INSERT INTO Consumable VALUES(9,'Slippers','Extras',4.0);
+INSERT INTO Consumable VALUES(10,'Warm Blanket','Extras',5.0);
 """
 
 create_consumable_order_table = """
