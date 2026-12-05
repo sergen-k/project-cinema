@@ -18,6 +18,7 @@ public static class EditProfile
             _options.Add(new SelectOption($"Last Name: {currentUser.LastName}"));
             _options.Add(new SelectOption($"Email: {currentUser.Email}"));
             _options.Add(new SelectOption($"Phone Number: {currentUser.PhoneNumber}"));
+            _options.Add(new SelectOption($"Change Password"));
             menu.SetOptions(_options);
             int choice = menu.SelectOption();
 
@@ -46,6 +47,11 @@ public static class EditProfile
                     string newPhoneNumber = AskPhoneNumber();
                     if (newPhoneNumber != null)
                         currentUser.PhoneNumber = newPhoneNumber;
+                    break;
+                case 5:
+                    string newPassword = AskPassword();
+                    if (newPassword != null)
+                        currentUser.Password = UserLogic.sha256_hash(newPassword);
                     break;
             }
             _userLogic.UpdateUser(currentUser);
@@ -151,6 +157,104 @@ public static class EditProfile
             else
             {
                 errorMessage = "ERROR: Input was invalid!\n";
+            }
+        }
+    }
+
+    private static string AskPassword()
+    {
+        string password;
+        password = EnterPass("Please enter your current password first, press Escape to return to menu:");
+        while (true)
+        {
+            if (password == null)
+            {
+                return null;
+            }
+            else if (_userLogic.CheckLogin(UserLogic.CurrentAccount.Email, password) != null)
+            {
+                break;
+            }
+            else
+            {
+                password = EnterPass("That password is incorrect, please try again. Press Escape to return to menu:");
+            }
+        }
+        password = EnterPass(_userLogic.AccountCriteria["Password"]);
+        while (true)
+        {
+            if (password == null)
+            {
+                return null;
+            }
+            else if (_userLogic.IsValidPassword(password))
+            {
+                break;
+            }
+            else
+            {
+                password = EnterPass($"That password is invalid!\n{_userLogic.AccountCriteria["Password"]}");
+            }
+
+        }
+        string passwordConfirm = EnterPass("Enter your password again to confirm it. Press Escape to return to menu:");
+        while (true)
+        {
+
+            if (passwordConfirm == null)
+            {
+                return null;
+            }
+            else if (passwordConfirm == password)
+            {
+                return password;
+            }
+            else
+            {
+                passwordConfirm = EnterPass($"Your two passwords don't match. Please try again. Press Escape to return to menu:");
+            }
+        }
+    }
+    private static string EnterPass(string criteria)
+    {
+        Console.Clear();
+        Console.WriteLine(criteria);
+        string password = "";
+        while (true)
+        {
+            ConsoleKeyInfo key = Console.ReadKey(true);
+
+            if (key.Key == ConsoleKey.Enter)
+            {
+                Console.WriteLine();
+
+                if (string.IsNullOrEmpty(password))
+                {
+                    Console.Clear();
+                    Console.WriteLine("Password cannot be empty. Please try again:");
+                    Console.WriteLine(criteria);
+                }
+                else
+                {
+                    return password;
+                }
+            }
+            else if (key.Key == ConsoleKey.Backspace)
+            {
+                if (password.Length > 0)
+                {
+                    password = password.Substring(0, password.Length - 1);
+                    Console.Write("\b \b");
+                }
+            }
+            else if (key.Key == ConsoleKey.Escape)
+            {
+                return null;
+            }
+            else if (!char.IsControl(key.KeyChar))
+            {
+                password += key.KeyChar;
+                Console.Write("*");
             }
         }
     }

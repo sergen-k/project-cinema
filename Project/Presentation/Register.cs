@@ -24,13 +24,8 @@ public static class Register
         if (phone == null) {return;}
         string dateOfBirthInput = AskDateOfBirth();
         if (dateOfBirthInput == null) {return;}
-
-        string passwordMessage = """
-                Password must be at least 12 characters and include an uppercase letter, a number, and a special character.
-                If you want to escape account creation, press the Escape Key
-                Enter a password:
-                """;
-        string password = AskPassword(passwordMessage, $"Invalid password, please try again \n{passwordMessage}");
+        
+        string password = AskPassword(_userLogic.AccountCriteria["Password"], $"Invalid password, please try again \n{_userLogic.AccountCriteria["Password"]}");
 
         if (password == null) {return;}
         if (!AskPasswordConfirmation(password)) {return;}
@@ -179,29 +174,9 @@ public static class Register
     }
 
 
-    // Source - https://stackoverflow.com/a/17001289
-    // Posted by Dmitrii Bychenko, modified by community. See post 'Timeline' for change history
-    // Retrieved 2026-10-27, License - CC BY-SA 4.0
-
-    public static string sha256_hash(String value)
-    {
-        StringBuilder Sb = new StringBuilder();
-
-        using (SHA256 hash = SHA256Managed.Create())
-        {
-            Encoding enc = Encoding.UTF8;
-            Byte[] result = hash.ComputeHash(enc.GetBytes(value));
-
-            foreach (Byte b in result)
-                Sb.Append(b.ToString("x2"));
-        }
-
-        return Sb.ToString();
-    }
-
     private static string HashPassword(string password)
     {
-        return sha256_hash(password);
+        return UserLogic.sha256_hash(password);
     }
 
     private static string AskPassword(string criteria, string error)
