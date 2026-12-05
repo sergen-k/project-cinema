@@ -62,8 +62,7 @@ public static class InspectMovie
         ConsoleMenu menu = new();
         
         _options.Add(new InfoOption(MovieInfo(movie, eventModel)));
-
-        if (MovieLogic.IsOfAge(movie, _userLogic.UserAge(UserLogic.CurrentAccount)))
+        if (UserLogic.CurrentAccount != null && MovieLogic.IsOfAge(movie, _userLogic.UserAge(UserLogic.CurrentAccount)))
         {
             _options.Add(new SelectOption("Reserve"));
         }

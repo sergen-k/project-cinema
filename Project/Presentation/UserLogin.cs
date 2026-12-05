@@ -35,6 +35,7 @@ static class UserLogin
 
                 if (attempts < 3)
                 {
+                    Console.Clear();
                     Console.WriteLine("Attempts remaining: " + (3 - attempts));
                 }
             }
@@ -74,6 +75,7 @@ static class UserLogin
                 return email;
             }
         }
+
     }
 
     private static string AskForPassword()

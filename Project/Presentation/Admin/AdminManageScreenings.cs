@@ -176,11 +176,13 @@ public static class AdminManageScreenings
                 continue;
             }
 
-            if (!timetableLogic.IsWithinAllowedSchedulingWindow(startTime))
-            {
-                Console.WriteLine("Screening must be scheduled between now and 2 weeks from now. Please try again (or Q to go back):");
-                continue;
-            }
+            
+
+            // if (!timetableLogic.IsWithinAllowedSchedulingWindow(startTime))
+            // {
+            //     Console.WriteLine("Screening must be scheduled between now and 2 weeks from now. Please try again (or Q to go back):");
+            //     continue;
+            // }
 
             return startTime;
         }
