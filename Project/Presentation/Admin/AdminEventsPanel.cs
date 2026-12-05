@@ -174,7 +174,8 @@ public static class AdminEventsPanel
         Console.Write("Description: ");
         string description = Console.ReadLine();
 
-        Console.Write("Cost: ");
+          cost:
+        Console.Write("Additional Cost: ");
         if (!double.TryParse(Console.ReadLine(), out double cost))
         {
             Console.WriteLine("Invalid cost!");
@@ -182,6 +183,12 @@ public static class AdminEventsPanel
             return;
         }
 
+        if (cost <= 0)
+        {
+            Console.WriteLine("You can't enter 0 or lower!!");
+            goto cost;
+        }
+ 
         EventModel newEvent = new(0, name, description, cost);
         EventLogic eventLogic = new();
         eventLogic.CreateEvent(newEvent);
