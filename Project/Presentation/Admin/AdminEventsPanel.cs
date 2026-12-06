@@ -101,11 +101,12 @@ public static class AdminEventsPanel
                 Console.WriteLine("Are you sure you want to delete this scheduling? press y to continue");
                 if (Console.ReadKey().Key == ConsoleKey.Y)
                 {
+                    MessageLogic messageLogic = new();
+                    messageLogic.SendCancellationMessageEvent(_event);
                     eventTimetableLogic.DeleteEventTimetable(scheduled[chosen]);
                     //remove form UI
                     scheduled.Remove(scheduled[chosen]);
 
-                    // TODO: Message to user??
 
                 }
             }
@@ -142,7 +143,7 @@ public static class AdminEventsPanel
             return;
 
 
-        Console.WriteLine("Are you sure you wnt to delete this event?");
+        Console.WriteLine("Are you sure you want to delete this event?");
         if (Console.ReadKey().Key == ConsoleKey.Y)
         {
             eventLogic.DeleteEvent(eventsFiltered[chosenEvent]);
@@ -174,7 +175,7 @@ public static class AdminEventsPanel
         Console.Write("Description: ");
         string description = Console.ReadLine();
 
-          cost:
+    cost:
         Console.Write("Additional Cost: ");
         if (!double.TryParse(Console.ReadLine(), out double cost))
         {
@@ -188,7 +189,7 @@ public static class AdminEventsPanel
             Console.WriteLine("You can't enter 0 or lower!!");
             goto cost;
         }
- 
+
         EventModel newEvent = new(0, name, description, cost);
         EventLogic eventLogic = new();
         eventLogic.CreateEvent(newEvent);
@@ -223,7 +224,7 @@ public static class AdminEventsPanel
 
         if (chosen == -1)
             return;
- 
+
         EventModel selectedEvent = eventLogic.SelectAllById((int)events[chosen - 1].Id);
 
         if (selectedEvent == null)
@@ -372,7 +373,7 @@ public static class AdminEventsPanel
 
         if (chosenMovie == -1)
             return;
- 
+
         MovieModel selectedMovie = movieLogic.Select((int)movieIds[chosenMovie - 1]);
 
         List<TimetableModel> movieTimetables =

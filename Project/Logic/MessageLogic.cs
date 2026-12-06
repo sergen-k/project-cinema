@@ -61,4 +61,23 @@ public class MessageLogic
             _messageAccess.Write(message);
         }
     }
+
+    public void SendCancellationMessageEvent(EventModel _event)
+    {
+        Console.WriteLine(_event.Id);
+        List<ReservationModel> reservations = _reservationAccess.SelectByEvent(_event);
+        foreach (ReservationModel reservation in reservations)
+        {
+            MessageModel message = new MessageModel(
+                0,
+                reservation.Id,
+                false,
+                "Event canceled",
+                "The event you bought a ticket for got canceled. The screening might still continue. Your refund will be processed within 2-3 business days."
+            );
+
+            _messageAccess.Write(message);
+        }
+
+    }
 }
