@@ -120,12 +120,6 @@ public class SeatSelection
 
     private bool CanAddChair(SeatModel seatModel)
     {
-        bool isDisplayFresh = _seatLogic.IsSeatReserved(timeslot, seatModel) == filledSeats.Any(x => x.Id == seatModel.Id); 
-        if (!isDisplayFresh)
-        {
-           filledSeats = _seatLogic.SelectOrderedSeatsForViewing(timeslot); 
-        }
-
         return !_seatLogic.IsSeatReserved(timeslot, seatModel) &&
                         !toReserve.Any(x => x.Id == seatModel.Id) && toReserve.Count < AmountToReserve;
     }
