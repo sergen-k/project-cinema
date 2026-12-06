@@ -2,4 +2,10 @@
 Console.CursorVisible = false;
 Console.Clear();
 
-MainMenu.Start();
+ParkingLogic parkingLogic = new();
+int[,] array = parkingLogic.MakeAndFillArrayGridWithInts(5,4);
+
+
+ParkingReservation.LoopAndPrintAn2dArray(array);
+
+//MainMenu.Start();

@@ -1,8 +1,6 @@
-using System.Security.Cryptography;
-using System.Security.Cryptography.X509Certificates;
-using Microsoft.Extensions.DependencyInjection;
 
-public static class ReserveParkingSpot
+
+public static class ParkingReservation
 {
 
 
@@ -88,20 +86,19 @@ public static class ReserveParkingSpot
        Console.Clear();
        Console.WriteLine("enter ur licsense plate");
        string licsensePlate = Console.ReadLine();
+       
 
        //
        
      // make a CarPark Array grid. 
 
-     int[][] JaggedCarPark = new int[7][];
+      ParkingLogic parkingLogic = new();
+     int[,] Array = parkingLogic.MakeAndFillArrayGridWithInts(5,5);
 
-    JaggedCarPark[0] = new int[] {(int)CarParkGrid.a,};
-    JaggedCarPark[1] = new int[] {(int)CarParkGrid.a,};
-    JaggedCarPark[2] = new int[] {(int)CarParkGrid.a,};
-    JaggedCarPark[3] = new int[] {(int)CarParkGrid.a,};
-    JaggedCarPark[4] = new int[] {(int)CarParkGrid.a,};
-    JaggedCarPark[5] = new int[] {(int)CarParkGrid.a,};
-    JaggedCarPark[6] = new int[] {(int)CarParkGrid.a,};
+
+     Console.WriteLine(Array);
+     Console.ReadLine();
+     }
     
 
      
@@ -128,48 +125,22 @@ public static class ReserveParkingSpot
 
 
 
-
-  
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
    
-
+  public static void LoopAndPrintAn2dArray(int[,] array)
+  {
+    // row 
+    for(int i = 0; i < array.GetLength(0); i++)
+    {
+      Console.Write($"Row{i}");
+   
+      for(int j = 0; j < array.GetLength(1); j++)
+      {
+        Console.Write("[]");
+      }
+      Console.WriteLine();
+    }
+  }
 
   }
 
-}
