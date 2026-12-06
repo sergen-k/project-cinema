@@ -671,21 +671,22 @@ CREATE TABLE Consumable (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL,
     category TEXT NOT NULL,
-    price REAL NOT NULL
+    price REAL NOT NULL,
+    isActive INTEGER NOT NULL DEFAULT 1
 );
 """
 
 insert_default_consumable = """
-INSERT INTO Consumable VALUES(1,'Small Popcorn','Food',4.5);
-INSERT INTO Consumable VALUES(2,'Large Popcorn','Food',6.5);
-INSERT INTO Consumable VALUES(3,'Nachos','Food',5.5);
-INSERT INTO Consumable VALUES(4,'Cola','Drink',3.0);
-INSERT INTO Consumable VALUES(5,'Water','Drink',2.5);
-INSERT INTO Consumable VALUES(6,'Orange Juice','Drink',3.5);
-INSERT INTO Consumable VALUES(7,'Popcorn and Cola','Combo',7.0);
-INSERT INTO Consumable VALUES(8,'3D Glasses','Extras',3.0);
-INSERT INTO Consumable VALUES(9,'Slippers','Extras',4.0);
-INSERT INTO Consumable VALUES(10,'Warm Blanket','Extras',5.0);
+INSERT INTO Consumable (id, name, category, price) VALUES(1,'Small Popcorn','Food',4.5);
+INSERT INTO Consumable (id, name, category, price) VALUES(2,'Large Popcorn','Food',6.5);
+INSERT INTO Consumable (id, name, category, price) VALUES(3,'Nachos','Food',5.5);
+INSERT INTO Consumable (id, name, category, price) VALUES(4,'Cola','Drink',3.0);
+INSERT INTO Consumable (id, name, category, price) VALUES(5,'Water','Drink',2.5);
+INSERT INTO Consumable (id, name, category, price) VALUES(6,'Orange Juice','Drink',3.5);
+INSERT INTO Consumable (id, name, category, price) VALUES(7,'Popcorn and Cola','Combo',7.0);
+INSERT INTO Consumable (id, name, category, price) VALUES(8,'3D Glasses','Extras',3.0);
+INSERT INTO Consumable (id, name, category, price) VALUES(9,'Slippers','Extras',4.0);
+INSERT INTO Consumable (id, name, category, price) VALUES(10,'Warm Blanket','Extras',5.0);
 """
 
 create_consumable_order_table = """
