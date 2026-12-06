@@ -4,6 +4,13 @@ public class ConsumableModel
     public string Name { get; set; }
     public string Category { get; set; }
     public double Price { get; set; }
+    public bool IsActive { get; set; }
+
+    public ConsumableModel()
+    {
+        Name = "";
+        Category = "";
+    }
 
     public ConsumableModel(long id, string name, string category, double price)
     {

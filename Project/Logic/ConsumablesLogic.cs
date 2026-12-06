@@ -92,4 +92,182 @@ public class ConsumablesLogic
     {
         return _access.Select((int) order.ConsumableId);
     }
+
+    public List<ConsumableModel> GetByCategory(List<ConsumableModel> consumables, string category)
+    {
+        List<ConsumableModel> result = new List<ConsumableModel>();
+
+        foreach (ConsumableModel item in consumables)
+        {
+            if (IsInCategory(item.Category, category))
+            {
+                result.Add(item);
+            }
+        }
+
+        return result;
+    }
+
+    private bool IsInCategory(string itemCategory, string category)
+    {
+        string value = itemCategory.Trim().ToLower();
+
+        if (category == "Food")
+        {
+            return value == "food" || value == "foods";
+        }
+
+        if (category == "Drinks")
+        {
+            return value == "drink" || value == "drinks";
+        }
+
+        if (category == "Combos")
+        {
+            return value == "combo" || value == "combos";
+        }
+
+        if (category == "Extras")
+        {
+            return value == "extra" || value == "extras";
+        }
+
+        return false;
+    }
+
+    public List<ConsumableModel> GetAvailable()
+    {
+        return _access.GetAvailable();
+    }
+
+    public bool IsValidName(string name)
+    {
+        return !string.IsNullOrWhiteSpace(name);
+    }
+
+    public string? NormalizeCategory(string category)
+    {
+        string value = category.Trim().ToLower();
+
+        if (value == "food" || value == "foods")
+        {
+            return "Food";
+        }
+
+        if (value == "drink" || value == "drinks")
+        {
+            return "Drink";
+        }
+
+        if (value == "combo" || value == "combos")
+        {
+            return "Combo";
+        }
+
+        if (value == "extra" || value == "extras")
+        {
+            return "Extras";
+        }
+
+        return null;
+    }
+
+    public bool IsValidPrice(double price)
+    {
+        return price >= 0 && price <= double.MaxValue;
+    }
+
+    public bool AddConsumable(string name, string category, double price)
+    {
+        if (!IsValidName(name))
+        {
+            return false;
+        }
+
+        string? validCategory = NormalizeCategory(category);
+
+        if (validCategory == null)
+        {
+            return false;
+        }
+
+        if (!IsValidPrice(price))
+        {
+            return false;
+        }
+
+        ConsumableModel item = new ConsumableModel(
+            0,
+            name.Trim(),
+            validCategory,
+            price
+        );
+
+        _access.Write(item);
+
+        return true;
+    }
+
+
+    public List<ConsumableModel> SearchConsumables(string search)
+    {
+        List<ConsumableModel> consumables = GetAvailable();
+
+        List<ConsumableModel> result = new List<ConsumableModel>();
+
+        search = search.Trim().ToLower();
+
+        foreach (ConsumableModel item in consumables)
+        {
+            if (item.Name.ToLower().Contains(search))
+            {
+                result.Add(item);
+            }
+        }
+
+        return result;
+    }
+
+
+    public bool EditConsumable(ConsumableModel item, string name,
+        string category, double price)
+    {
+        if (!IsValidName(name))
+        {
+            return false;
+        }
+
+        string? validCategory = NormalizeCategory(category);
+
+        if (validCategory == null)
+        {
+            return false;
+        }
+
+        if (!IsValidPrice(price))
+        {
+            return false;
+        }
+
+        if (name != item.Name)
+        {
+            item.Name = name.Trim();
+        }
+
+        if (category != item.Category)
+        {
+            item.Category = validCategory;
+        }
+
+        item.Price = price;
+
+        _access.Update(item);
+
+        return true;
+    }
+
+    public void DeleteConsumable(ConsumableModel item)
+    {
+        _access.Delete(item);
+    }
 }
