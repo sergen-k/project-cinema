@@ -37,15 +37,26 @@ public class ConsumableAccess : IDataAccess<ConsumableModel>
         _connection.Execute(sql, model);
     }
 
+    
     public void Delete(ConsumableModel model)
     {
-        string sql = "DELETE FROM Consumable WHERE id = @Id";
+        string sql = "UPDATE Consumable SET isActive = 0 WHERE id = @Id";
 
         _connection.Execute(sql, model);
     }
+
 
     public ConsumableModel SelectAllById(int id)
     {
         return null;
     }
+
+
+    public List<ConsumableModel> GetAvailable()
+    {
+        string sql = "SELECT * FROM Consumable WHERE isActive = 1";
+
+        return _connection.Query<ConsumableModel>(sql).ToList();
+    }
+
 }

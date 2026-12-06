@@ -6,7 +6,7 @@ public static class FoodsAndDrinks
     {
         ConsumablesLogic logic = new ConsumablesLogic();
 
-        List<ConsumableModel> consumables = logic.GetAll();
+        List<ConsumableModel> consumables = logic.GetAvailable();
 
         string[] categories = { "Food", "Drinks", "Combos", "Extras" };
 
