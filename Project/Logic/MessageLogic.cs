@@ -1,11 +1,11 @@
 public class MessageLogic
 {
     private MessageAccess _messageAccess = new();
-    private ReservationAccess _reservationAccess = new();
+    private ReservationLogic _reservationLogic = new();
 
     public List<MessageModel> GetMessagesForUser(long userId)
     {
-        List<ReservationModel> reservations = _reservationAccess.SelectByUserId(userId);
+        List<ReservationModel> reservations = _reservationLogic.SelectByUserId(userId);
         List<MessageModel> messages = new();
 
         foreach (ReservationModel reservation in reservations)
@@ -28,7 +28,7 @@ public class MessageLogic
 
     public void SendCancellationMessage(long timetableId)
     {
-        List<ReservationModel> reservations = _reservationAccess.SelectByTimetableId(timetableId);
+        List<ReservationModel> reservations = _reservationLogic.SelectByTimetableId(timetableId);
 
         foreach (ReservationModel reservation in reservations)
         {
@@ -46,7 +46,7 @@ public class MessageLogic
 
     public void SendRescheduleMessage(long timetableId)
     {
-        List<ReservationModel> reservations = _reservationAccess.SelectByTimetableId(timetableId);
+        List<ReservationModel> reservations = _reservationLogic.SelectByTimetableId(timetableId);
 
         foreach (ReservationModel reservation in reservations)
         {

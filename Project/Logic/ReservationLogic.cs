@@ -35,4 +35,13 @@ public class ReservationLogic
     {
         return _reservationAccess.WriteAndGetId(reservation);
     }
+    public List<ReservationModel> SelectByUserId(long userId)
+    {
+        return _reservationAccess.SelectByUserId(userId);
+    }
+
+    public List<ReservationModel> SelectByTimetableId(long timetableId)
+    {
+        return _reservationAccess.SelectByTimetableId(timetableId);
+    }
 }
