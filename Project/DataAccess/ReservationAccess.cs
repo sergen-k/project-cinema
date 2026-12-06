@@ -43,17 +43,6 @@ public class ReservationAccess : IDataAccess<ReservationModel>
         string sql = $"SELECT * FROM {Table} WHERE userId = @UserId";
         return _connection.Query<ReservationModel>(sql, new { UserId = user.Id}).ToList();
     }
-    public List<ReservationModel> SelectByUserId(long userId)
-    {
-        string sql = $"SELECT * FROM {Table} WHERE userId = @UserId";
-        return _connection.Query<ReservationModel>(sql, new { UserId = userId }).ToList();
-    }
-
-    public List<ReservationModel> SelectByTimetableId(long timetableId)
-    {
-        string sql = $"SELECT * FROM {Table} WHERE movieShowingId = @TimetableId";
-        return _connection.Query<ReservationModel>(sql, new { TimetableId = timetableId }).ToList();
-    }
 
     public void Update(ReservationModel reservation)
     {

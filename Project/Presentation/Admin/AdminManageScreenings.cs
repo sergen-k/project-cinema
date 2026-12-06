@@ -76,7 +76,6 @@ public static class AdminManageScreenings
 
         timetableLogic.ScheduleScreening(newScreening);
         Console.WriteLine("Screening scheduled successfully!");
-        Console.ReadKey();
     }
 
     private static void EditScreening()
@@ -118,7 +117,6 @@ public static class AdminManageScreenings
 
         timetableLogic.EditScreening(screening);
         Console.WriteLine("Screening updated successfully!");
-        Console.ReadKey();
     }
 
     private static void CancelScreening()
@@ -131,7 +129,6 @@ public static class AdminManageScreenings
 
         timetableLogic.CancelScreening(screening);
         Console.WriteLine("Screening cancelled successfully!");
-        Console.ReadKey();
     }
 
 
