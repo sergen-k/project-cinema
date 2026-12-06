@@ -92,4 +92,46 @@ public class ConsumablesLogic
     {
         return _access.Select((int) order.ConsumableId);
     }
+
+    public List<ConsumableModel> GetByCategory(List<ConsumableModel> consumables, string category)
+    {
+        List<ConsumableModel> result = new List<ConsumableModel>();
+
+        foreach (ConsumableModel item in consumables)
+        {
+            if (IsInCategory(item.Category, category))
+            {
+                result.Add(item);
+            }
+        }
+
+        return result;
+    }
+
+    private bool IsInCategory(string itemCategory, string category)
+    {
+        string value = itemCategory.Trim().ToLower();
+
+        if (category == "Food")
+        {
+            return value == "food" || value == "foods";
+        }
+
+        if (category == "Drinks")
+        {
+            return value == "drink" || value == "drinks";
+        }
+
+        if (category == "Combos")
+        {
+            return value == "combo" || value == "combos";
+        }
+
+        if (category == "Extras")
+        {
+            return value == "extra" || value == "extras";
+        }
+
+        return false;
+    }
 }
