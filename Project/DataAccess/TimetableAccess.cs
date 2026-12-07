@@ -15,25 +15,25 @@ public class TimetableAccess : IDataAccess<TimetableModel>
             reservation.Id = GetNextTimetableId();
         }
 
-        string sql = $"INSERT INTO {Table} (id, startTime, endTime, movieId, roomNumber) VALUES (@Id, @StartTime, @EndTime, @MovieId, @RoomNumber)";
+        string sql = $"INSERT INTO {Table} (id, startTime, endTime, movieId, roomNumber, isActive) VALUES (@Id, @StartTime, @EndTime, @MovieId, @RoomNumber, @IsActive)";
         _connection.Execute(sql, reservation);
     }
 
     public TimetableModel SelectAllById(int id)
     {
-        string sql = $"SELECT * FROM {Table} WHERE  id = @Id";
+        string sql = $"SELECT * FROM {Table} WHERE id = @Id";
         return _connection.QueryFirstOrDefault<TimetableModel>(sql, new { Id = id });
     }
 
     public List<TimetableModel> SelectByMovieId(MovieModel movie)
     {
-        string sql = $"SELECT * FROM {Table} WHERE  movieId = @Id";
+        string sql = $"SELECT * FROM {Table} WHERE  movieId = @Id AND isActive = 1";
         return _connection.Query<TimetableModel>(sql, new { Id = movie.Id }).ToList();
 
     }
     public List<TimetableModel> SelectByRoom(int roomNumber)
     {
-        string sql = $"SELECT * FROM {Table} WHERE roomNumber = @RoomNumber";
+        string sql = $"SELECT * FROM {Table} WHERE roomNumber = @RoomNumber AND isActive = 1";
         return _connection.Query<TimetableModel>(sql, new { RoomNumber = roomNumber }).ToList();
     }
 
@@ -45,7 +45,7 @@ public class TimetableAccess : IDataAccess<TimetableModel>
 
     public List<TimetableModel> SelectAll()
     {
-        string sql = $"SELECT * FROM {Table}";
+        string sql = $"SELECT * FROM {Table} WHERE isActive = 1";
         return _connection.Query<TimetableModel>(sql).ToList();
     }
     
@@ -57,7 +57,7 @@ public class TimetableAccess : IDataAccess<TimetableModel>
     }
     public void Delete(TimetableModel timetable)
     {
-        string sql = $"DELETE FROM {Table} WHERE id = @Id";
+        string sql = $"UPDATE {Table} SET isActive = 0 WHERE id = @Id";
         _connection.Execute(sql, new { Id = timetable.Id });
     }
     public long GetNextTimetableId()
@@ -65,5 +65,9 @@ public class TimetableAccess : IDataAccess<TimetableModel>
         string sql = $"SELECT COALESCE(MAX(id), 0) + 1 FROM {Table}";
         return _connection.ExecuteScalar<long>(sql);
     }
+
+
+
+
 
 }

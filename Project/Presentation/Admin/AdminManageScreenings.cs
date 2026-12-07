@@ -76,6 +76,7 @@ public static class AdminManageScreenings
 
         timetableLogic.ScheduleScreening(newScreening);
         Console.WriteLine("Screening scheduled successfully!");
+        Console.ReadKey();
     }
 
     private static void EditScreening()
@@ -117,6 +118,7 @@ public static class AdminManageScreenings
 
         timetableLogic.EditScreening(screening);
         Console.WriteLine("Screening updated successfully!");
+        Console.ReadKey();
     }
 
     private static void CancelScreening()
@@ -129,6 +131,7 @@ public static class AdminManageScreenings
 
         timetableLogic.CancelScreening(screening);
         Console.WriteLine("Screening cancelled successfully!");
+        Console.ReadKey();
     }
 
 
@@ -176,11 +179,13 @@ public static class AdminManageScreenings
                 continue;
             }
 
-            if (!timetableLogic.IsWithinAllowedSchedulingWindow(startTime))
-            {
-                Console.WriteLine("Screening must be scheduled between now and 2 weeks from now. Please try again (or Q to go back):");
-                continue;
-            }
+            
+
+            // if (!timetableLogic.IsWithinAllowedSchedulingWindow(startTime))
+            // {
+            //     Console.WriteLine("Screening must be scheduled between now and 2 weeks from now. Please try again (or Q to go back):");
+            //     continue;
+            // }
 
             return startTime;
         }

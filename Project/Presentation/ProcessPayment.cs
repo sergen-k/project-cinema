@@ -225,12 +225,22 @@ public static class ProcessPayment
 
     public static void ShowPaymentSuccess(string paymentNumber, double totalAmount)
     {
+        Console.Clear();
+        Console.WriteLine("Processing payment information. One moment.");
+        Thread.Sleep(TimeSpan.FromMilliseconds(2250));
+        Console.Clear();
+        Console.WriteLine("Payment information verified!");
+        Thread.Sleep(TimeSpan.FromMilliseconds(650));
+        Console.Clear();
         Console.WriteLine();
         Console.WriteLine("=== PAYMENT SUCCESSFUL ===");
         Console.WriteLine($"Total paid: €{totalAmount:F2}");
         Console.WriteLine($"Payment number: {paymentNumber}");
         Console.WriteLine();
         Console.WriteLine("Your purchase has been completed!");
+        
+        Console.WriteLine("Press enter to return.");
+        Console.ReadLine();
 
         Console.CursorVisible = false;
     }
