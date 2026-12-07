@@ -35,4 +35,5 @@ public class MessageAccess
         string sql = $"SELECT COALESCE(MAX(id), 0) + 1 FROM {Table}";
         return _connection.ExecuteScalar<long>(sql);
     }
+
 }
