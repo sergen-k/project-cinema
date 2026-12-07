@@ -63,6 +63,8 @@ public class InspectReservation
 
         List<string> foods = [];
         List<string> drinks = [];
+        List<string> combo = [];
+        List<string> extra = [];
 
         Func<long, string, double, string> infoLine = (x, y, z) => $" {x} x {y}, Price: {z}";
 
@@ -75,8 +77,20 @@ public class InspectReservation
             {
                 case "Food": foods.Add(infoLine(item.Quantity, consumable.Name, item.UnitPrice*item.Quantity)); break;
                 case "Drink": drinks.Add(infoLine(item.Quantity, consumable.Name, item.UnitPrice*item.Quantity)); break;
+                case "Combo": combo.Add(infoLine(item.Quantity, consumable.Name, item.UnitPrice*item.Quantity)); break;
+                case "Extras": extra.Add(infoLine(item.Quantity, consumable.Name, item.UnitPrice*item.Quantity)); break;
             }
         }
+
+        if (foods.Count > 0)
+        {
+            Console.WriteLine("== Drinks ==");
+            foreach (string drink in drinks)
+            {
+                System.Console.WriteLine(drink);
+            }
+        }
+
 
         if (drinks.Count > 0)
         {
@@ -87,14 +101,24 @@ public class InspectReservation
             }
         }
 
-        if (drinks.Count > 0)
+        if (combo.Count > 0)
         {
-            Console.WriteLine("== Drinks ==");
-            foreach (string drink in drinks)
+            Console.WriteLine("== Food ==");
+            foreach (string food in foods)
             {
-                System.Console.WriteLine(drink);
+                System.Console.WriteLine(food);
             }
         }
+
+        if (extra.Count > 0)
+        {
+            Console.WriteLine("== Food ==");
+            foreach (string food in foods)
+            {
+                System.Console.WriteLine(food);
+            }
+        }
+
 
         System.Console.WriteLine($"Total Price: {totalCost:F2}");
 
