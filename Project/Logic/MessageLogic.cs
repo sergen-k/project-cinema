@@ -65,7 +65,7 @@ public class MessageLogic
     public void SendCancellationMessageEvent(EventModel _event)
     {
         Console.WriteLine(_event.Id);
-        List<ReservationModel> reservations = _reservationAccess.SelectByEvent(_event);
+        List<ReservationModel> reservations = _reservationLogic.SelectByEvent(_event);
         foreach (ReservationModel reservation in reservations)
         {
             MessageModel message = new MessageModel(
