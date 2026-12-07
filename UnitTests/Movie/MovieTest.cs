@@ -21,7 +21,7 @@ public class MovieTest
         MovieLogic movieLogic = new();
         List<MovieModel> MovieModels = movieLogic.SelectAll();
 
-        Assert.AreEqual(MovieModels.Count, 15);
+        Assert.AreEqual(15, MovieModels.Count);
     }
 
 
