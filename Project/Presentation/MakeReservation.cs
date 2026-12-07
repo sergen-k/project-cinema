@@ -1,5 +1,4 @@
 
-using System.Globalization;
 
 public static class MakeReservation
 {
@@ -192,10 +191,10 @@ public static class MakeReservation
             }
 
             // Save reservation
-            ReservationModel reservation = new(0, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats);
+            ReservationModel reservation = new(0, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats,totalAmount);
 
             long reservationId = reservationLogic.WriteAndGetId(reservation);
-            ReservationModel reservationRefreshed = new(reservationId, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats);
+            ReservationModel reservationRefreshed = new(reservationId, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats,totalAmount);
 
             foreach (SeatModel seat in toReserveSeats)
             {

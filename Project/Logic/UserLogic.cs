@@ -1,7 +1,5 @@
 ﻿using System.Security.Cryptography;
 using System.Text;
-using Microsoft.Data.Sqlite;
-using System;
 using System.Globalization;
 using System.Text.RegularExpressions;
 
@@ -120,6 +118,13 @@ public class UserLogic
         return DateTime.ParseExact(dateOfBirth, expectedFormat, culture);
     }
 
+
+    public string GetHashedPassword(long userId)
+    {
+        return _userAccess.GetHashedPassWord(userId);
+    }
+   
+   
     public bool IsValidPassword(string password)
     {
         if (password.Length < 12) return false;
