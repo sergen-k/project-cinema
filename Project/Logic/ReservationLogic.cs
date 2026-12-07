@@ -123,4 +123,9 @@ public long ConvertStringDateIntoUnix(string Date)
     {
         return _reservationAccess.SelectByTimetableId(timetableId);
     }
+
+    internal List<ReservationModel> SelectByEvent(EventModel _event)
+    {
+        return _reservationAccess.SelectByEvent(_event);
+    }
 }
