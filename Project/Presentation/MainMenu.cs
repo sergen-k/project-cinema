@@ -59,9 +59,9 @@ static class MainMenu
                     Console.CursorVisible = false;
                     break;
 
-                case "Edit Profile":
+                case "Manage Profile":
                     Console.CursorVisible = true;
-                    EditProfile.Start();
+                    ManageProfile.Start();
                     Console.CursorVisible = false;
                     break;
 
@@ -111,7 +111,7 @@ static class MainMenu
         {
             _options.Add(new SelectOption("Log Out"));
             _options.Add(new SelectOption("View Reservations"));
-            _options.Add(new SelectOption("Edit Profile"));
+            _options.Add(new SelectOption("Manage Profile"));
         }
 
         _options.Add(new SelectOption("About Us"));

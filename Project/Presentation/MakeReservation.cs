@@ -42,7 +42,7 @@ public static class MakeReservation
         // Format start and end times
         List<EventModel> eventModels = eventLogic.SelectAll();
         List<string> formattedTimes = dayTimetables
-            .Select(t => $"[{(timetableLogic.TimetableHasEvent(t, eventTimetables, eventModels) == null ? ' ' : 'X')}] - {t.HumanReadableStartTime:HH:mm} - {t.HumanReadableEndtime:HH:mm} ")
+            .Select(t => $"[{(timetableLogic.TimetableHasEvent(t, eventTimetables, eventModels) == null ? ' ' : '!')}] - {t.HumanReadableStartTime:HH:mm} - {t.HumanReadableEndtime:HH:mm} ")
             .ToList();
 
         // Timetable selection screen
@@ -50,7 +50,7 @@ public static class MakeReservation
         for (int i = 0; i < dayTimetables.Count; i++)
         {
             options.Add(new SelectOption(formattedTimes[i]));
-            if (formattedTimes[i][1] == 'X')
+            if (formattedTimes[i][1] == '!')
             {
                 EventModel? linkedEvent = timetableLogic.TimetableHasEvent(dayTimetables[i], eventTimetables, eventModels);
                 options.Add(new InfoOption($"└> Event Available - {linkedEvent.Name}"));

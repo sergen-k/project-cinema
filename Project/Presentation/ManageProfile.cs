@@ -1,6 +1,6 @@
 using System;
 
-public static class EditProfile
+public static class ManageProfile
 {
     private static UserLogic _userLogic = new();
     private static List<OptionBase> _options = new();
@@ -19,6 +19,7 @@ public static class EditProfile
             _options.Add(new SelectOption($"Email: {currentUser.Email}"));
             _options.Add(new SelectOption($"Phone Number: {currentUser.PhoneNumber}"));
             _options.Add(new SelectOption($"Change Password"));
+            _options.Add(new SelectOption($"Delete Account"));
             menu.SetOptions(_options);
             int choice = menu.SelectOption();
 
@@ -52,6 +53,19 @@ public static class EditProfile
                     string newPassword = AskPassword();
                     if (newPassword != null)
                         currentUser.Password = UserLogic.sha256_hash(newPassword);
+                    break;
+                case 6:
+                    bool deletingAccount = DeleteAccount();
+                    if (deletingAccount)
+                    {
+                        _userLogic.DeleteAccount(UserLogic.CurrentAccount);
+                        UserLogic.LogOut();
+                        Console.Clear();
+                        Console.WriteLine("Your account has successfully been deleted!");
+                        Console.WriteLine("Press any key to return to the main menu.");
+                        Console.ReadKey();
+                        return;
+                    }
                     break;
             }
             _userLogic.UpdateUser(currentUser);
@@ -257,5 +271,43 @@ public static class EditProfile
                 Console.Write("*");
             }
         }
+    }
+
+    private static bool DeleteAccount()
+    {
+        string password;
+        password = EnterPass("Deleting your account will remove all your information. Enter your password to confirm to really DELETE your account!\n Press Escape to return to menu:");
+        while (true)
+        {
+            if (password == null)
+            {
+                return false;
+            }
+            else if (_userLogic.CheckLogin(UserLogic.CurrentAccount.Email, password) != null)
+            {
+                break;
+            }
+            else
+            {
+                password = EnterPass("That password is incorrect, please try again. Press Escape to return to menu:");
+            }
+        }
+        password = EnterPass("To confirm account deletion, enter your password once more.\n Press Escape to return to menu:");
+        while (true)
+        {
+            if (password == null)
+            {
+                return false;
+            }
+            else if (_userLogic.CheckLogin(UserLogic.CurrentAccount.Email, password) != null)
+            {
+                break;
+            }
+            else
+            {
+                password = EnterPass("That password is incorrect, please try again. Press Escape to return to menu:");
+            }
+        }
+        return true;
     }
 }

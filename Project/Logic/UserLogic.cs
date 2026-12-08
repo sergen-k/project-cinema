@@ -179,4 +179,9 @@ public class UserLogic
         if (today < birthdate.AddYears(age)) { age--; }
         return age;
     }
+
+    public void DeleteAccount(UserModel model)
+    {
+        _userAccess.Delete(model);
+    }
 }
