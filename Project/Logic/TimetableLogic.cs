@@ -85,6 +85,20 @@ public class TimetableLogic
         return modelsToReturn;
     }
 
+    public int SeatsLeftToOrder(TimetableModel timetableModel)
+    {
+        int reservationCount = _timeTableAccess.ReservationCount(timetableModel); 
+        int seatsInRoom = timetableModel.RoomNumber switch
+        {
+            1 => 150,
+            2 => 300,
+        };
+
+
+        return Math.Max(seatsInRoom - reservationCount, 0);
+    } 
+
+
     public List<TimetableModel> SelectAll()
     {
         return _timeTableAccess.SelectAll();
