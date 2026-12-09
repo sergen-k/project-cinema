@@ -52,6 +52,17 @@ public class ReservationAccess : IDataAccess<ReservationModel>
         string sql = $"SELECT * FROM {Table} WHERE userId = @UserId";
         return _connection.Query<ReservationModel>(sql, new { UserId = user.Id }).ToList();
     }
+    public List<ReservationModel> SelectByUserId(long userId)
+    {
+        string sql = $"SELECT * FROM {Table} WHERE userId = @UserId";
+        return _connection.Query<ReservationModel>(sql, new { UserId = userId }).ToList();
+    }
+
+    public List<ReservationModel> SelectByTimetableId(long timetableId)
+    {
+        string sql = $"SELECT * FROM {Table} WHERE movieShowingId = @TimetableId";
+        return _connection.Query<ReservationModel>(sql, new { TimetableId = timetableId }).ToList();
+    }
 
     public void Update(ReservationModel reservation)
     {
@@ -162,6 +173,13 @@ public double GetTotalCostByEvent(EventModel ev)
         _connection.Execute(sql, new { Id = reservation.Id });
     }
 
+    public List<ReservationModel> SelectByEvent(EventModel _event)
+    {
+        string sql = @"SELECT Reservation.* FROM Reservation
+                        INNER JOIN Timetable on Timetable.id = Reservation.movieShowingId
+                        INNER JOIN EventTimetable ON EventTimetable.timetableId = Timetable.id
+                        WHERE EventTimetable.eventId = @Id";
 
-
+        return _connection.Query<ReservationModel>(sql, new { _event.Id}).ToList(); 
+    }
 }

@@ -49,9 +49,9 @@ public static class BrowseMovies
     private static string MovieInfoLine(MovieModel movie)
     {
         EventModel? eventModel = _eventLogic.MovieHasEvent(movie, _eventTimetables, _timetables);
-        string movieString = $"[{(eventModel != null ? "X" : " ")}] {movie.Title}; {movie.Genre}; {MovieLogic.AgeToCategory(movie.AgeLimit)}";
+        string movieString = $"[{(eventModel != null ? "!" : " ")}] {movie.Title}; {movie.Genre}; {MovieLogic.AgeToCategory(movie.AgeLimit)}";
         if (eventModel != null)
-            movieString += $"\n   - {eventModel.Name} (Event)";
+            movieString += $"\n   └> [EVENT UPCOMING!] {eventModel.Name}";
 
         return movieString;
     }

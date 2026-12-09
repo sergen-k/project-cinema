@@ -43,7 +43,7 @@ public static class MakeReservation
         // Format start and end times
         List<EventModel> eventModels = eventLogic.SelectAll();
         List<string> formattedTimes = dayTimetables
-            .Select(t => $"[{(timetableLogic.TimetableHasEvent(t, eventTimetables, eventModels) == null ? ' ' : 'X')}] - {t.HumanReadableStartTime:HH:mm} - {t.HumanReadableEndtime:HH:mm} ")
+            .Select(t => $"[{(timetableLogic.TimetableHasEvent(t, eventTimetables, eventModels) == null ? ' ' : '!')}] - {t.HumanReadableStartTime:HH:mm} - {t.HumanReadableEndtime:HH:mm} ")
             .ToList();
 
         // Timetable selection screen
@@ -51,7 +51,7 @@ public static class MakeReservation
         for (int i = 0; i < dayTimetables.Count; i++)
         {
             options.Add(new SelectOption(formattedTimes[i]));
-            if (formattedTimes[i][1] == 'X')
+            if (formattedTimes[i][1] == '!')
             {
                 EventModel? linkedEvent = timetableLogic.TimetableHasEvent(dayTimetables[i], eventTimetables, eventModels);
                 options.Add(new InfoOption($"└> Event Available - {linkedEvent.Name}"));
@@ -90,7 +90,7 @@ public static class MakeReservation
     SeatOrdering:
         Console.Clear();
         Console.WriteLine("How many seats would you like to reserve for?");
-        int numberOfSeats = AmountOfSeats();
+        int numberOfSeats = AmountOfSeats(timeslot);
 
         Console.Clear();
 
@@ -234,10 +234,6 @@ public static class MakeReservation
 
             ProcessPayment.ShowPaymentSuccess(paymentNumber, totalAmount);
 
-            Console.WriteLine();
-            Console.WriteLine("Press enter to return.");
-            Console.ReadLine();
-
             Console.CursorVisible = false;
         }
 
@@ -252,15 +248,17 @@ public static class MakeReservation
     }
 
 
-    public static int AmountOfSeats()
+    public static int AmountOfSeats(TimetableModel timetableModel)
     {
         int attempts = 0;
 
+        int maxSeats = Math.Min(20, timetableLogic.SeatsLeftToOrder(timetableModel));
+
         while (true)
         {
-            if (attempts > 0) Console.WriteLine("Please enter a valid number of 1 - 20");
+            if (attempts > 0) Console.WriteLine($"Please enter a valid number of 1 - {maxSeats}");
             string userInput = Console.ReadLine();
-            if (int.TryParse(userInput, out int val) && val >= 1 && val <= 20) return val;
+            if (int.TryParse(userInput, out int val) && val >= 1 && val <= maxSeats) return val;
             attempts++;
         }
     }

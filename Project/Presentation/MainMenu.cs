@@ -66,9 +66,9 @@ static class MainMenu
                     Finances.Start();
                    break;
 
-                case "Edit Profile":
+                case "Manage Profile":
                     Console.CursorVisible = true;
-                    EditProfile.Start();
+                    ManageProfile.Start();
                     Console.CursorVisible = false;
                     break;
 
@@ -83,6 +83,13 @@ static class MainMenu
                 case "Auto Log (Temporary)":
                     UserAccess userAccess = new();
                     UserLogic.ChangeAccount(userAccess.SelectAllById(1));
+                    break;
+
+                case "Inbox":
+                    Console.CursorVisible = true;
+                    Inbox inbox = new();
+                    inbox.Start();
+                    Console.CursorVisible = false;
                     break;
 
                 case null:
@@ -102,6 +109,16 @@ static class MainMenu
         _options.Clear();
         menu.IsMainMenu = true;
         _options.Add(new InfoOption(Banner));
+       
+
+        if (UserLogic.CurrentAccount != null)
+        {
+            int unreadCount = new MessageLogic().GetUnreadCount(UserLogic.CurrentAccount.Id);
+            if (unreadCount > 0)
+            {
+                _options.Add(new InfoOption($"You have {unreadCount} unread message(s)."));
+            }
+        }
 
         if (UserLogic.CurrentAccount?.Role == "Admin")
         {
@@ -127,8 +144,8 @@ static class MainMenu
         {
             _options.Add(new SelectOption("Log Out"));
             _options.Add(new SelectOption("View Reservations"));
-            _options.Add(new SelectOption("Edit Profile"));
-         
+            _options.Add(new SelectOption("Manage Profile"));
+            _options.Add(new SelectOption("Inbox"));
         }
 
         _options.Add(new SelectOption("About Us"));

@@ -31,6 +31,7 @@ public class ReservationLogic
         return reservations.Any(x => x.MovieShowingId == timetable.Id);
     }
 
+
     public long WriteAndGetId(ReservationModel reservation)
     {
         return _reservationAccess.WriteAndGetId(reservation);
@@ -113,4 +114,18 @@ public long ConvertStringDateIntoUnix(string Date)
     DateTime parsed = DateTime.ParseExact(Date, "dd-MM-yyyy", null);
     return new DateTimeOffset(parsed).ToUnixTimeSeconds();
 }
+    public List<ReservationModel> SelectByUserId(long userId)
+    {
+        return _reservationAccess.SelectByUserId(userId);
+    }
+
+    public List<ReservationModel> SelectByTimetableId(long timetableId)
+    {
+        return _reservationAccess.SelectByTimetableId(timetableId);
+    }
+
+    internal List<ReservationModel> SelectByEvent(EventModel _event)
+    {
+        return _reservationAccess.SelectByEvent(_event);
+    }
 }

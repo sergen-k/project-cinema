@@ -51,8 +51,21 @@ public List<UserModel> SelectAll()
     
     public void Delete(UserModel model)
     {
-        string sql = $"DELETE FROM {Table} WHERE Id = @Id";
-        _connection.Execute(sql, model);
+        _connection.Execute(
+            "DELETE FROM Message WHERE reservationId IN (SELECT id FROM Reservation WHERE userId = @Id)",
+            model);
+
+        _connection.Execute(
+            "DELETE FROM SeatOrder WHERE reservationId IN (SELECT id FROM Reservation WHERE userId = @Id)",
+            model);
+
+        _connection.Execute(
+            "DELETE FROM ConsumableOrder WHERE reservationId IN (SELECT id FROM Reservation WHERE userId = @Id)",
+            model);
+
+        _connection.Execute("DELETE FROM Reservation WHERE userId = @Id", model);
+
+        _connection.Execute($"DELETE FROM {Table} WHERE Id = @Id", model);
     }
 
     public UserModel SelectByEmail(string email)

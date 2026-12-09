@@ -12,7 +12,8 @@ public class UserLogic
         {"Last Name","Enter last name\n- Must be at least 2 characters long\n- Enter \"Q\" to quit editing"},
         {"Email","Enter email\n- Needs to be a valid email\n- Has to be unused\n- Enter \"Q\" to quit editing"},
         {"Phone Number","Enter phone number\n- Has to be a valid phone number\n- Optionally starting with +\n- Enter \"Q\" to quit editing"},
-        {"Date of Birth", "Enter date of birth\n- In the format dd-MM-yyyy\n- Has to be in the range of 0-150 years\n- Enter \"Q\" to quit account creation"}
+        {"Date of Birth", "Enter date of birth\n- In the format dd-MM-yyyy\n- Has to be in the range of 0-150 years\n- Enter \"Q\" to quit account creation"},
+        {"Password", "Enter password\n- Must be at least:\n- 12 characters,\n- One uppercase,\n- One number,\n- And one special character\n- Press Escape to quit editing"},
     };
 
     //Static properties are shared across all instances of the class
@@ -182,5 +183,10 @@ public class UserLogic
         int age = DateTime.Today.Year - birthdate.Year;
         if (today < birthdate.AddYears(age)) { age--; }
         return age;
+    }
+
+    public void DeleteAccount(UserModel model)
+    {
+        _userAccess.Delete(model);
     }
 }

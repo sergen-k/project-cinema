@@ -40,6 +40,13 @@ public static class AdminInspectUser
                     ChangeAccountDetails();
                     break;
                 case "Delete Account": // Delete Account
+                    bool accountDeleted = DeleteAccount();
+                    if (accountDeleted)
+                    {
+                        _userLogic.DeleteAccount(_inspectingUser);
+                        Console.ReadKey();
+                        return;
+                    }
                     break;
             }
             _userLogic.UpdateUser(_inspectingUser);
@@ -50,7 +57,7 @@ public static class AdminInspectUser
         }
     }
 
-    public static void ChangeRole()
+    private static void ChangeRole()
     {
         ConsoleMenu menu = new();
         _options.Clear();
@@ -69,7 +76,7 @@ public static class AdminInspectUser
         _userLogic.UpdateUser(_inspectingUser);
     }
 
-    public static void ChangeAccountDetails()
+    private static void ChangeAccountDetails()
     {
         ConsoleMenu menu = new();
         _options.Clear();
@@ -126,6 +133,46 @@ public static class AdminInspectUser
                     }
                     break;
             }
+        }
+    }
+
+    private static bool DeleteAccount()
+    {
+        ConsoleMenu menu = new();
+        _options.Clear();
+        _options.Add(new InfoOption("Are you sure you want to delete this account? It cannot be restored."));
+        _options.Add(new SelectOption("Confirm"));
+        menu.SetOptions(_options);
+        int option = menu.SelectOption();
+        if (option == -1) {return false;}
+        Console.Clear();
+        string chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()";
+        string randomString = new string(Random.Shared.GetItems(chars.AsSpan(), 6));
+        Console.WriteLine("Fill in 'Q' to return.");
+        Console.WriteLine("To confirm the deletion of this account, enter the following string:");
+        Console.WriteLine();
+        Console.WriteLine(randomString);
+        Console.Write("> ");
+        string input = Console.ReadLine();
+        if (input.ToLower() == "q")
+        {
+            return false;
+        }
+        else if (input != randomString)
+        {
+            Console.Clear();
+            Console.WriteLine("That was incorrect!");
+            Console.WriteLine("Press any key to return");
+            Console.ReadKey();
+            return false;
+        }
+        else
+        {
+            Console.Clear();
+            Console.WriteLine("Deletion confirmed!");
+            Console.WriteLine("Account has been deleted!");
+            Console.WriteLine("Press any key to return");
+            return true;
         }
     }
 }
