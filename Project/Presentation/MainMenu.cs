@@ -60,10 +60,7 @@ static class MainMenu
                     break;
 
 
-                case "Reserve Parking Spot":
-                   ReserveParkingSpot.Start();
-                break;
-
+              
 
                 case "Finances":
                     Finances.Start();

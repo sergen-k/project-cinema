@@ -8,6 +8,8 @@ public static class MakeReservation
     public static readonly TimetableLogic timetableLogic = new();
     public static readonly EventLogic eventLogic = new();
     public static readonly ConsumableOrderLogic ConsumableOrderLogic = new();
+
+    
     private static List<OptionBase> _options = new();
 
     public static void Start(MovieModel movie, List<EventTimetableModel> eventTimetables)
@@ -126,9 +128,17 @@ public static class MakeReservation
             }
         }
 
+      // parking reservation flow 
+   
+     ParkingReservationModel parkingReservation = ParkingReservation.Start(timeslot);      
+      // vraag de start tijd aan de gebruiker, daarna de 
+     
         double totalAmount = totalPrice + foodTotal;
         if (selectedEvent != null)
             totalPrice += toReserveSeats.Count * selectedEvent.Cost;
+         
+      double  parkingCost = parkingReservation.TotalCost;
+      totalAmount += parkingCost;
         Console.Clear();
 
         Console.WriteLine("=== Confirm Your Reservation ===");
@@ -202,6 +212,22 @@ public static class MakeReservation
             }
             if (selectedItems != null)
                 ConsumableOrderLogic.SaveForReservation(reservationId, selectedItems);
+              if (parkingReservation != null)
+            {
+                parkingReservation.ReservationId = reservationId;
+                ParkingReservationLogic parkingLogic = new();
+                parkingLogic.Insert(parkingReservation);
+            }
+
+
+          // save the parking reservation
+
+
+
+
+
+
+
 
             // Display payment success
             Console.Clear();

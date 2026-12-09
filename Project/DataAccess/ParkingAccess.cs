@@ -9,15 +9,14 @@ public class ParkingAccess : IDataAccess<ParkingModel>
     private SqliteConnection _connection =
         new SqliteConnection("Data Source=DataSources/project.db");
 
-    public void Write(ParkingModel parking)
-    {
-        string sql = $@"
-            INSERT INTO {Table} (...)
-            VALUES (...);";
+   public void Write(ParkingModel parking)
+{
+    string sql = $@"
+        INSERT INTO {Table} (Type, Cost, GridRow, GridColumn)
+        VALUES (@Type, @Cost, @GridRow, @GridColumn);";
 
-        _connection.Execute(sql, parking);
-    }
-
+    _connection.Execute(sql, parking);
+}
     public ParkingModel SelectAllById(int id)
     {
         string sql = $@"
@@ -27,6 +26,15 @@ public class ParkingAccess : IDataAccess<ParkingModel>
         return _connection.QuerySingle<ParkingModel>(
             sql, new { id });
     }
+
+
+    public List<ParkingModel> SelectAll()
+{
+    string sql = $@"
+        SELECT * FROM {Table};";
+
+    return _connection.Query<ParkingModel>(sql).ToList();
+}
 
     public void Update(ParkingModel parking)
     {

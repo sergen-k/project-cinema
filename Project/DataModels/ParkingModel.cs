@@ -1,22 +1,26 @@
-public  class ParkingModel
+public class ParkingModel
 {
+    public int Id { get; set; }
+
+    public CarPark Type { get; set; } 
+
+    public double Cost { get; set; }
+
+    public int GridRow { get; set; }
+
+    public int GridColumn { get; set; }
     
-   public int Id {get; set;}
 
-   public int Type {get; set;} // moet een enum uiteindelijk zijn 
-
-
-   public double Cost {get; set;}  
-
-
-   public ParkingModel(int id, int type, double cost)
+    public ParkingModel()
     {
         
-        Id = id;
-
-        Type = type;
-
-        Cost = cost; 
     }
-
+    public ParkingModel(int id, CarPark type, double cost, int gridRow, int gridColumn)
+    {
+        Id = id;
+        Type = type;
+        Cost = cost;
+        GridRow = gridRow;
+        GridColumn = gridColumn;
+    }
 }
