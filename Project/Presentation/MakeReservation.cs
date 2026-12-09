@@ -9,7 +9,7 @@ public static class MakeReservation
     public static readonly EventLogic eventLogic = new();
     public static readonly ConsumableOrderLogic ConsumableOrderLogic = new();
 
-    
+
     private static List<OptionBase> _options = new();
 
     public static void Start(MovieModel movie, List<EventTimetableModel> eventTimetables)
@@ -97,13 +97,13 @@ public static class MakeReservation
         Console.WriteLine(timeslot.RoomNumber);
         MovieRoom movieRoom = timeslot.RoomNumber switch
         {
-           1 => new SeatRoomA(),
-           2 => new SeatRoomB(),
+            1 => new SeatRoomA(),
+            2 => new SeatRoomB(),
         };
 
         SeatSelection seatSelection = new(timeslot, movieRoom, numberOfSeats, selectedEvent);
         List<SeatModel> toReserveSeats = seatSelection.Start();
-        if (toReserveSeats == null) {return;}
+        if (toReserveSeats == null) { return; }
         Console.Clear();
 
         double totalPrice = toReserveSeats.Sum(x => x.SeatCost);
@@ -128,20 +128,28 @@ public static class MakeReservation
             }
         }
 
-      // parking reservation flow 
-   
-     ParkingReservationModel parkingReservation = ParkingReservation.Start(timeslot);      
-      // vraag de start tijd aan de gebruiker, daarna de 
-     
+        // parking reservation flow 
+
+        ParkingReservationModel parkingReservation = ParkingReservation.Start(timeslot);
+        // vraag de start tijd aan de gebruiker, daarna de 
+
         double totalAmount = totalPrice + foodTotal;
         if (selectedEvent != null)
             totalPrice += toReserveSeats.Count * selectedEvent.Cost;
-         
-      double  parkingCost = parkingReservation.TotalCost;
-      totalAmount += parkingCost;
+        double parkingCost = 0;
+
+        if (parkingReservation != null)
+        {
+            parkingCost = parkingReservation.TotalCost;
+        }
+        totalAmount += parkingCost;
         Console.Clear();
 
         Console.WriteLine("=== Confirm Your Reservation ===");
+        if (parkingReservation != null)
+        {
+            Console.WriteLine($"Parking ({parkingReservation.LicensePlate}): €{parkingCost:F2}");
+        }
         Console.WriteLine($"Movie: {movie.Title}");
         Console.WriteLine($"Date: {timeslot.HumanReadableStartTime:dd/MM/yyyy}");
         Console.WriteLine($"Time: {timeslot.HumanReadableStartTime:HH:mm} - {timeslot.HumanReadableEndtime:HH:mm}");
@@ -176,7 +184,7 @@ public static class MakeReservation
         Console.WriteLine("=== Foods and Drinks ===");
         Console.WriteLine($"Foods and Drinks: €{foodTotal:F2}");
         Console.WriteLine("-------------------------");
-        Console.WriteLine($"Total Amount: €{totalAmount+foodTotal:F2}");
+        Console.WriteLine($"Total Amount: €{totalAmount + foodTotal:F2}");
 
         Console.WriteLine();
         Console.WriteLine("Do you want to confirm your reservation? (Y/N)");
@@ -201,10 +209,10 @@ public static class MakeReservation
             }
 
             // Save reservation
-            ReservationModel reservation = new(0, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats,totalAmount);
+            ReservationModel reservation = new(0, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats, totalAmount);
 
             long reservationId = reservationLogic.WriteAndGetId(reservation);
-            ReservationModel reservationRefreshed = new(reservationId, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats,totalAmount);
+            ReservationModel reservationRefreshed = new(reservationId, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats, totalAmount);
 
             foreach (SeatModel seat in toReserveSeats)
             {
@@ -212,7 +220,7 @@ public static class MakeReservation
             }
             if (selectedItems != null)
                 ConsumableOrderLogic.SaveForReservation(reservationId, selectedItems);
-              if (parkingReservation != null)
+            if (parkingReservation != null)
             {
                 parkingReservation.ReservationId = reservationId;
                 ParkingReservationLogic parkingLogic = new();
@@ -220,7 +228,7 @@ public static class MakeReservation
             }
 
 
-          // save the parking reservation
+            // save the parking reservation
 
 
 

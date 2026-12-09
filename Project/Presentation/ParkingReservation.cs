@@ -3,14 +3,13 @@ public static class ParkingReservation
   public static ParkingReservationModel Start(TimetableModel timetable)
   {
     List<OptionBase> options = new();
+    options.Add(new InfoOption("Do you want to reserve a parking spot?"));
     options.Add(new SelectOption("Yes"));
     options.Add(new SelectOption("No"));
 
     ConsoleMenu menu = new();
     menu.SetOptions(options);
 
-    Console.Clear();
-    Console.WriteLine("Do you want to reserve a parking spot?");
     int chosenOption = menu.SelectOption();
 
     if (chosenOption == -1 || options[chosenOption].Label == "No")
@@ -19,8 +18,6 @@ public static class ParkingReservation
     }
     return ReserveSpot(timetable);
   }
-
-
   public static ParkingReservationModel ReserveSpot(TimetableModel timetable)
   {
     ParkingLogic parkingLogic = new();
@@ -33,7 +30,7 @@ public static class ParkingReservation
     while (licensePlate == "")
     {
       Console.WriteLine("Enter your license plate:");
-      licensePlate = (Console.ReadLine() ?? "").Trim();
+      licensePlate = Console.ReadLine();
     }
 
     List<ParkingModel> parkingGrid = parkingLogic.SelectAll();
@@ -46,31 +43,39 @@ public static class ParkingReservation
     List<int> takenIds = parkingReservationLogic.GetTakenIds(parkingStartTime, parkingEndTime);
 
     Console.Clear();
-    DisplayGridFromList(parkingGrid,takenIds);
+    DisplayGridFromList(parkingGrid, takenIds);
 
     while (true)
     {
       Console.WriteLine("Which row? ");
-      string row = (Console.ReadLine() ?? "").Trim();
+      string row = Console.ReadLine();
       if (row == "")
       {
         return null;
       }
 
       Console.WriteLine("Which column?");
-      string column = (Console.ReadLine() ?? "").Trim();
-
+      string column = Console.ReadLine();
       foreach (ParkingModel spot in parkingGrid)
       {
         if (spot.GridRow.ToString() == row && spot.GridColumn.ToString() == column)
         {
-          ParkingReservationModel parkingReservation = new();
-          parkingReservation.ParkingId = spot.Id;
-          parkingReservation.LicensePlate = licensePlate;
-          parkingReservation.StartTime = parkingStartTime;
-          parkingReservation.EndTime = parkingEndTime;
-          parkingReservation.TotalCost = spot.Cost;
-          return parkingReservation;
+          Console.WriteLine("Are you sure you want to reserve this spot? (Y/N)");
+          string answer = Console.ReadLine().ToUpper();
+
+          if (answer == "Y")
+          {
+            ParkingReservationModel parkingReservation = new();
+            parkingReservation.ParkingId = spot.Id;
+            parkingReservation.LicensePlate = licensePlate;
+            parkingReservation.StartTime = parkingStartTime;
+            parkingReservation.EndTime = parkingEndTime;
+            parkingReservation.TotalCost = spot.Cost;
+            return parkingReservation;
+          }
+
+          Console.Clear();
+          DisplayGridFromList(parkingGrid, takenIds);
         }
       }
       Console.WriteLine("That spot does not exist.");
@@ -78,38 +83,38 @@ public static class ParkingReservation
   }
 
 
- public static void DisplayGridFromList(List<ParkingModel> spots, List<int> takenIds)
-{
+  public static void DisplayGridFromList(List<ParkingModel> spots, List<int> takenIds)
+  {
     // column nummers boven
     Console.Write("         ");
     foreach (ParkingModel spot in spots)
     {
-        if (spot.GridRow == 0)
-        {
-            Console.Write($"{spot.GridColumn,-4}");
-        }
+      if (spot.GridRow == 0)
+      {
+        Console.Write($"{spot.GridColumn,-4}");
+      }
     }
 
     int currentRow = -1;
 
     foreach (ParkingModel spot in spots)
     {
-        if (spot.GridRow != currentRow)
-        {
-            currentRow = spot.GridRow;
-            Console.WriteLine();
-            Console.Write($"Row {currentRow,2}: ");
-        }
+      if (spot.GridRow != currentRow)
+      {
+        currentRow = spot.GridRow;
+        Console.WriteLine();
+        Console.Write($"Row {currentRow,2}: ");
+      }
 
-        if (takenIds.Contains(spot.Id))
-        {
-            Console.Write("[X] ");
-        }
-        else
-        {
-            Console.Write("[ ] ");
-        }
+      if (takenIds.Contains(spot.Id))
+      {
+        Console.Write("[X] ");
+      }
+      else
+      {
+        Console.Write("[ ] ");
+      }
     }
     Console.WriteLine();
-}
+  }
 }
