@@ -30,7 +30,7 @@ public static class ParkingReservation
     while (licensePlate == "")
     {
       Console.WriteLine("Enter your license plate:");
-      licensePlate = (Console.ReadLine() ?? "").Trim();
+      licensePlate = Console.ReadLine();
     }
 
     List<ParkingModel> parkingGrid = parkingLogic.SelectAll();
@@ -48,15 +48,14 @@ public static class ParkingReservation
     while (true)
     {
       Console.WriteLine("Which row? ");
-      string row = (Console.ReadLine() ?? "").Trim();
+      string row = Console.ReadLine();
       if (row == "")
       {
         return null;
       }
 
       Console.WriteLine("Which column?");
-      string column = (Console.ReadLine() ?? "").Trim();
-
+      string column = Console.ReadLine();
       foreach (ParkingModel spot in parkingGrid)
       {
         if (spot.GridRow.ToString() == row && spot.GridColumn.ToString() == column)
