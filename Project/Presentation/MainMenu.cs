@@ -69,7 +69,7 @@ static class MainMenu
                     Finances.Start();
                    break;
 
-                case "Edit Profile":
+                case "Manage Profile":
                     Console.CursorVisible = true;
                     ManageProfile.Start();
                     Console.CursorVisible = false;
