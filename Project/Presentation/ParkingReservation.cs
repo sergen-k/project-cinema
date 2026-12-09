@@ -1,24 +1,23 @@
 public static class ParkingReservation
 {
-  public static ParkingReservationModel Start(TimetableModel timetable)
-  {
+ public static ParkingReservationModel Start(TimetableModel timetable)
+{
     List<OptionBase> options = new();
+    options.Add(new InfoOption("Do you want to reserve a parking spot?"));
     options.Add(new SelectOption("Yes"));
     options.Add(new SelectOption("No"));
 
     ConsoleMenu menu = new();
     menu.SetOptions(options);
 
-    Console.Clear();
-    Console.WriteLine("Do you want to reserve a parking spot?");
     int chosenOption = menu.SelectOption();
 
-    if (chosenOption == -1 || options[chosenOption].Label == "No")
+    if (chosenOption == -1 || chosenOption == 1)   // Escape or "No"
     {
-      return null;
+        return null;
     }
     return ReserveSpot(timetable);
-  }
+}
 
 
   public static ParkingReservationModel ReserveSpot(TimetableModel timetable)
