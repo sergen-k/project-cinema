@@ -23,10 +23,8 @@ class SeatLogic
         return _SeatAccess.SelectOrderedSeatsForViewing(model);
     }
 
-    
-    public bool IsSeatReserved(TimetableModel timeslot, SeatModel seat)
+    public bool IsSeatReserved(TimetableModel timeslot, SeatModel seatModel)
     {
-        return _SeatAccess.IsSeatReserved(timeslot, seat);
+        return SelectOrderedSeatsForViewing(timeslot).Any(x => x.Id == seatModel.Id);
     }
-
 }

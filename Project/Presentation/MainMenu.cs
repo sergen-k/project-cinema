@@ -59,7 +59,17 @@ static class MainMenu
                     Console.CursorVisible = false;
                     break;
 
-                case "Manage Profile":
+
+                case "Reserve Parking Spot":
+                   ReserveParkingSpot.Start();
+                break;
+
+
+                case "Finances":
+                    Finances.Start();
+                   break;
+
+                case "Edit Profile":
                     Console.CursorVisible = true;
                     ManageProfile.Start();
                     Console.CursorVisible = false;
@@ -76,6 +86,13 @@ static class MainMenu
                 case "Auto Log (Temporary)":
                     UserAccess userAccess = new();
                     UserLogic.ChangeAccount(userAccess.SelectAllById(1));
+                    break;
+
+                case "Inbox":
+                    Console.CursorVisible = true;
+                    Inbox inbox = new();
+                    inbox.Start();
+                    Console.CursorVisible = false;
                     break;
 
                 case null:
@@ -95,10 +112,29 @@ static class MainMenu
         _options.Clear();
         menu.IsMainMenu = true;
         _options.Add(new InfoOption(Banner));
+       
+
+        if (UserLogic.CurrentAccount != null)
+        {
+            int unreadCount = new MessageLogic().GetUnreadCount(UserLogic.CurrentAccount.Id);
+            if (unreadCount > 0)
+            {
+                _options.Add(new InfoOption($"You have {unreadCount} unread message(s)."));
+            }
+        }
 
         if (UserLogic.CurrentAccount?.Role == "Admin")
         {
             _options.Add(new SelectOption(">>> ENTER ADMIN PANEL <<<"));
+        }
+
+
+
+        // maak een finance panel aan die alleen iets aanroept als de role FinanceWorker is of een admin. 
+
+        if(UserLogic.CurrentAccount?.Role == "Admin" || UserLogic.CurrentAccount?.Role == "FinanceWorker")
+        {
+            _options.Add(new SelectOption("Finances"));
         }
 
         _options.Add(new SelectOption("Browse Movies"));
@@ -112,6 +148,7 @@ static class MainMenu
             _options.Add(new SelectOption("Log Out"));
             _options.Add(new SelectOption("View Reservations"));
             _options.Add(new SelectOption("Manage Profile"));
+            _options.Add(new SelectOption("Inbox"));
         }
 
         _options.Add(new SelectOption("About Us"));

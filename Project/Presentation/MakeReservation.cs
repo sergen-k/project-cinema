@@ -1,5 +1,4 @@
 
-using System.Globalization;
 
 public static class MakeReservation
 {
@@ -89,7 +88,7 @@ public static class MakeReservation
     SeatOrdering:
         Console.Clear();
         Console.WriteLine("How many seats would you like to reserve for?");
-        int numberOfSeats = AmountOfSeats();
+        int numberOfSeats = AmountOfSeats(timeslot);
 
         Console.Clear();
 
@@ -192,10 +191,10 @@ public static class MakeReservation
             }
 
             // Save reservation
-            ReservationModel reservation = new(0, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats);
+            ReservationModel reservation = new(0, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats,totalAmount);
 
             long reservationId = reservationLogic.WriteAndGetId(reservation);
-            ReservationModel reservationRefreshed = new(reservationId, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats);
+            ReservationModel reservationRefreshed = new(reservationId, timeslot.Id, UserLogic.CurrentAccount.Id, numberOfSeats,totalAmount);
 
             foreach (SeatModel seat in toReserveSeats)
             {
@@ -223,15 +222,17 @@ public static class MakeReservation
     }
 
 
-    public static int AmountOfSeats()
+    public static int AmountOfSeats(TimetableModel timetableModel)
     {
         int attempts = 0;
 
+        int maxSeats = Math.Min(20, timetableLogic.SeatsLeftToOrder(timetableModel));
+
         while (true)
         {
-            if (attempts > 0) Console.WriteLine("Please enter a valid number of 1 - 20");
+            if (attempts > 0) Console.WriteLine($"Please enter a valid number of 1 - {maxSeats}");
             string userInput = Console.ReadLine();
-            if (int.TryParse(userInput, out int val) && val >= 1 && val <= 20) return val;
+            if (int.TryParse(userInput, out int val) && val >= 1 && val <= maxSeats) return val;
             attempts++;
         }
     }

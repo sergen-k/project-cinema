@@ -4,6 +4,7 @@ using System.Globalization;
 
 public class TimetableLogic
 {
+    private MessageLogic _messageLogic = new();
     private readonly TimetableAccess _timeTableAccess = new();
 
     private static readonly TimeSpan CleanupTime = TimeSpan.FromMinutes(30);
@@ -35,16 +36,21 @@ public class TimetableLogic
     public void ScheduleScreening(TimetableModel timetable)
     {
         _timeTableAccess.Write(timetable);
+
+
     }
 
     public void EditScreening(TimetableModel timetable)
     {
         _timeTableAccess.Update(timetable);
+        _messageLogic.SendRescheduleMessage(timetable.Id);
     }
 
     public void CancelScreening(TimetableModel timetable)
     {
         _timeTableAccess.Delete(timetable);
+        _messageLogic.SendCancellationMessage(timetable.Id);
+        
     }
 
     public List<TimetableModel> SelectByMovieId(MovieModel movie)
@@ -79,6 +85,20 @@ public class TimetableLogic
         return modelsToReturn;
     }
 
+    public int SeatsLeftToOrder(TimetableModel timetableModel)
+    {
+        int reservationCount = _timeTableAccess.ReservationCount(timetableModel); 
+        int seatsInRoom = timetableModel.RoomNumber switch
+        {
+            1 => 150,
+            2 => 300,
+        };
+
+
+        return Math.Max(seatsInRoom - reservationCount, 0);
+    } 
+
+
     public List<TimetableModel> SelectAll()
     {
         return _timeTableAccess.SelectAll();
@@ -110,4 +130,10 @@ public class TimetableLogic
         else
             return events.First(e => e.Id == eventTimetable.EventId);
     }
+
+
+   
+
+
+
 }

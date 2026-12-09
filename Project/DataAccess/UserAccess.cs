@@ -69,4 +69,11 @@ public List<UserModel> SelectAll()
         string sql = $"SELECT * FROM {Table} WHERE Email = @Email";
         return _connection.QueryFirstOrDefault<UserModel>(sql, new { Email = email });
     }
+
+    public string GetHashedPassWord(long userID)
+    {
+        string sql = "SELECT password FROM Users WHERE id = @id";
+          return _connection.QueryFirstOrDefault<string>(sql, new { Id = userID });
+
+    }
 }

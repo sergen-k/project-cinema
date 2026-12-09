@@ -8,7 +8,8 @@ public class CinemaroomATest
     public void CinemaroomACount()
     {
         int count = 0;
-        foreach (var row in SeatRoomA.seatArrangements)
+        SeatRoomA seatRoomA = new();
+        foreach (var row in seatRoomA.seatArrangements)
         {
             foreach (var seat in row){
                count++; 
@@ -23,7 +24,9 @@ public class CinemaroomATest
     public void CinemaroomASelectSeat()
     {
         SeatModel seatModel = new(1, 1, 1, 10);
-        (int, int)? test = SeatRoomA.GetSeatInfo(seatModel);
+        SeatRoomA seatRoomA = new();
+        
+        (int, int)? test = seatRoomA.GetSeatInfo(seatModel);
         (int row, int col) = ((int, int))test!;
 
         Assert.AreEqual(row, 14);
@@ -31,7 +34,7 @@ public class CinemaroomATest
 
 
         SeatModel seatModel2 = new(150, 1, 1, 10);
-        (int, int)? test2 = SeatRoomA.GetSeatInfo(seatModel2);
+        (int, int)? test2 = seatRoomA.GetSeatInfo(seatModel2);
         (int row2, int col2) = ((int, int))test2!;
 
         Assert.AreEqual(row2, 1);
@@ -39,7 +42,7 @@ public class CinemaroomATest
 
 
         SeatModel seatModel3 = new(151, 1, 1, 10);
-        (int, int)? test3 = SeatRoomA.GetSeatInfo(seatModel3);
+        (int, int)? test3 = seatRoomA.GetSeatInfo(seatModel3);
         Assert.IsNull(test3);
 
 

@@ -38,6 +38,10 @@ static class AdminPanel
                 case "Events Panel":
                     AdminEventsPanel.Start();
                     break;
+                
+                case "Manage Extras":
+                    AdminManageExtras.Start();
+                    break;
 
                 case null:
                     break;
@@ -53,6 +57,7 @@ static class AdminPanel
         _options.Add(new SelectOption("Manage Screenings"));
         _options.Add(new SelectOption("Add Movie"));
         _options.Add(new SelectOption("Events Panel"));
+        _options.Add(new SelectOption("Manage Extras"));
         menu.SetOptions(_options);
         return menu.SelectOption();
     }

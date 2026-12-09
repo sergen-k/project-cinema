@@ -36,42 +36,53 @@ CREATE TABLE IF NOT EXISTS "Timetable" (
   `endTime` INT,
   `movieId` INT,
   `roomNumber` INT,
+  `isActive` INTEGER DEFAULT 1,
   FOREIGN KEY (`movieId`)
       REFERENCES `Movie`(`id`)
 );"""
 insert_timetable = """
-INSERT INTO Timetable VALUES(1,strftime('%s','now','+7 days','+0 hours'),strftime('%s','now','+7 days','+3 hours'),0,1);
-INSERT INTO Timetable VALUES(2,strftime('%s','now','+7 days','+4 hours'),strftime('%s','now','+7 days','+7 hours'),1,1);
-INSERT INTO Timetable VALUES(3,strftime('%s','now','+7 days','+8 hours'),strftime('%s','now','+7 days','+11 hours'),2,1);
-INSERT INTO Timetable VALUES(4,strftime('%s','now','+7 days','+12 hours'),strftime('%s','now','+7 days','+15 hours'),3,1);
-INSERT INTO Timetable VALUES(5,strftime('%s','now','+8 days','+0 hours'),strftime('%s','now','+8 days','+3 hours'),4,1);
-INSERT INTO Timetable VALUES(6,strftime('%s','now','+8 days','+4 hours'),strftime('%s','now','+8 days','+7 hours'),5,1);
-INSERT INTO Timetable VALUES(7,strftime('%s','now','+8 days','+8 hours'),strftime('%s','now','+8 days','+11 hours'),6,1);
-INSERT INTO Timetable VALUES(8,strftime('%s','now','+8 days','+12 hours'),strftime('%s','now','+8 days','+15 hours'),7,1);
-INSERT INTO Timetable VALUES(9,strftime('%s','now','+9 days','+0 hours'),strftime('%s','now','+9 days','+3 hours'),8,1);
-INSERT INTO Timetable VALUES(10,strftime('%s','now','+9 days','+4 hours'),strftime('%s','now','+9 days','+7 hours'),9,1);
-INSERT INTO Timetable VALUES(11,strftime('%s','now','+9 days','+8 hours'),strftime('%s','now','+9 days','+11 hours'),10,1);
-INSERT INTO Timetable VALUES(12,strftime('%s','now','+9 days','+12 hours'),strftime('%s','now','+9 days','+15 hours'),11,1);
-INSERT INTO Timetable VALUES(13,strftime('%s','now','+10 days','+0 hours'),strftime('%s','now','+10 days','+3 hours'),12,1);
-INSERT INTO Timetable VALUES(14,strftime('%s','now','+10 days','+4 hours'),strftime('%s','now','+10 days','+7 hours'),13,1);
-INSERT INTO Timetable VALUES(15,strftime('%s','now','+10 days','+8 hours'),strftime('%s','now','+10 days','+11 hours'),14,1);
-INSERT INTO Timetable VALUES(16,strftime('%s','now','+10 days','+12 hours'),strftime('%s','now','+10 days','+15 hours'),0,1);
-INSERT INTO Timetable VALUES(17,strftime('%s','now','+11 days','+0 hours'),strftime('%s','now','+11 days','+3 hours'),1,1);
-INSERT INTO Timetable VALUES(18,strftime('%s','now','+11 days','+4 hours'),strftime('%s','now','+11 days','+7 hours'),2,1);
-INSERT INTO Timetable VALUES(19,strftime('%s','now','+11 days','+8 hours'),strftime('%s','now','+11 days','+11 hours'),3,1);
-INSERT INTO Timetable VALUES(20,strftime('%s','now','+11 days','+12 hours'),strftime('%s','now','+11 days','+15 hours'),4,1);
-INSERT INTO Timetable VALUES(21,strftime('%s','now','+12 days','+0 hours'),strftime('%s','now','+12 days','+3 hours'),5,1);
-INSERT INTO Timetable VALUES(22,strftime('%s','now','+12 days','+4 hours'),strftime('%s','now','+12 days','+7 hours'),6,1);
-INSERT INTO Timetable VALUES(23,strftime('%s','now','+12 days','+8 hours'),strftime('%s','now','+12 days','+11 hours'),7,1);
-INSERT INTO Timetable VALUES(24,strftime('%s','now','+12 days','+12 hours'),strftime('%s','now','+12 days','+15 hours'),8,1);
-INSERT INTO Timetable VALUES(25,strftime('%s','now','+13 days','+0 hours'),strftime('%s','now','+13 days','+3 hours'),9,1);
-INSERT INTO Timetable VALUES(26,strftime('%s','now','+13 days','+4 hours'),strftime('%s','now','+13 days','+7 hours'),10,1);
-INSERT INTO Timetable VALUES(27,strftime('%s','now','+13 days','+8 hours'),strftime('%s','now','+13 days','+11 hours'),11,1);
-INSERT INTO Timetable VALUES(28,strftime('%s','now','+13 days','+12 hours'),strftime('%s','now','+13 days','+15 hours'),12,1);
-INSERT INTO Timetable VALUES(29,strftime('%s','now','+14 days','+0 hours'),strftime('%s','now','+14 days','+3 hours'),13,1);
-INSERT INTO Timetable VALUES(30,strftime('%s','now','+14 days','+4 hours'),strftime('%s','now','+14 days','+7 hours'),14,1);
+INSERT INTO Timetable VALUES(1,strftime('%s','now','+7 days','+0 hours'),strftime('%s','now','+7 days','+3 hours'),0,1,1);
+INSERT INTO Timetable VALUES(2,strftime('%s','now','+7 days','+4 hours'),strftime('%s','now','+7 days','+7 hours'),1,1,1);
+INSERT INTO Timetable VALUES(3,strftime('%s','now','+7 days','+8 hours'),strftime('%s','now','+7 days','+11 hours'),2,1,1);
+INSERT INTO Timetable VALUES(4,strftime('%s','now','+7 days','+12 hours'),strftime('%s','now','+7 days','+15 hours'),3,1,1);
+INSERT INTO Timetable VALUES(5,strftime('%s','now','+8 days','+0 hours'),strftime('%s','now','+8 days','+3 hours'),4,1,1);
+INSERT INTO Timetable VALUES(6,strftime('%s','now','+8 days','+4 hours'),strftime('%s','now','+8 days','+7 hours'),5,1,1);
+INSERT INTO Timetable VALUES(7,strftime('%s','now','+8 days','+8 hours'),strftime('%s','now','+8 days','+11 hours'),6,1,1);
+INSERT INTO Timetable VALUES(8,strftime('%s','now','+8 days','+12 hours'),strftime('%s','now','+8 days','+15 hours'),7,1,1);
+INSERT INTO Timetable VALUES(9,strftime('%s','now','+9 days','+0 hours'),strftime('%s','now','+9 days','+3 hours'),8,1,1);
+INSERT INTO Timetable VALUES(10,strftime('%s','now','+9 days','+4 hours'),strftime('%s','now','+9 days','+7 hours'),9,1,1);
+INSERT INTO Timetable VALUES(11,strftime('%s','now','+9 days','+8 hours'),strftime('%s','now','+9 days','+11 hours'),10,1,1);
+INSERT INTO Timetable VALUES(12,strftime('%s','now','+9 days','+12 hours'),strftime('%s','now','+9 days','+15 hours'),11,1,1);
+INSERT INTO Timetable VALUES(13,strftime('%s','now','+10 days','+0 hours'),strftime('%s','now','+10 days','+3 hours'),12,1,1);
+INSERT INTO Timetable VALUES(14,strftime('%s','now','+10 days','+4 hours'),strftime('%s','now','+10 days','+7 hours'),13,1,1);
+INSERT INTO Timetable VALUES(15,strftime('%s','now','+10 days','+8 hours'),strftime('%s','now','+10 days','+11 hours'),14,1,1);
+INSERT INTO Timetable VALUES(16,strftime('%s','now','+10 days','+12 hours'),strftime('%s','now','+10 days','+15 hours'),0,1,1);
+INSERT INTO Timetable VALUES(17,strftime('%s','now','+11 days','+0 hours'),strftime('%s','now','+11 days','+3 hours'),1,1,1);
+INSERT INTO Timetable VALUES(18,strftime('%s','now','+11 days','+4 hours'),strftime('%s','now','+11 days','+7 hours'),2,1,1);
+INSERT INTO Timetable VALUES(19,strftime('%s','now','+11 days','+8 hours'),strftime('%s','now','+11 days','+11 hours'),3,1,1);
+INSERT INTO Timetable VALUES(20,strftime('%s','now','+11 days','+12 hours'),strftime('%s','now','+11 days','+15 hours'),4,1,1);
+INSERT INTO Timetable VALUES(21,strftime('%s','now','+12 days','+0 hours'),strftime('%s','now','+12 days','+3 hours'),5,1,1);
+INSERT INTO Timetable VALUES(22,strftime('%s','now','+12 days','+4 hours'),strftime('%s','now','+12 days','+7 hours'),6,1,1);
+INSERT INTO Timetable VALUES(23,strftime('%s','now','+12 days','+8 hours'),strftime('%s','now','+12 days','+11 hours'),7,1,1);
+INSERT INTO Timetable VALUES(24,strftime('%s','now','+12 days','+12 hours'),strftime('%s','now','+12 days','+15 hours'),8,1,1);
+INSERT INTO Timetable VALUES(25,strftime('%s','now','+13 days','+0 hours'),strftime('%s','now','+13 days','+3 hours'),9,1,1);
+INSERT INTO Timetable VALUES(26,strftime('%s','now','+13 days','+4 hours'),strftime('%s','now','+13 days','+7 hours'),10,1,1);
+INSERT INTO Timetable VALUES(27,strftime('%s','now','+13 days','+8 hours'),strftime('%s','now','+13 days','+11 hours'),11,1,1);
+INSERT INTO Timetable VALUES(28,strftime('%s','now','+13 days','+12 hours'),strftime('%s','now','+13 days','+15 hours'),12,1,1);
+INSERT INTO Timetable VALUES(29,strftime('%s','now','+14 days','+0 hours'),strftime('%s','now','+14 days','+3 hours'),13,1,1);
+INSERT INTO Timetable VALUES(30,strftime('%s','now','+14 days','+4 hours'),strftime('%s','now','+14 days','+7 hours'),14,1,1);
 """
-
+create_message_table = """
+CREATE TABLE IF NOT EXISTS "Message" (
+  `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+  `reservationId` INT,
+  `isRead` INTEGER DEFAULT 0,
+  `title` TEXT,
+  `description` TEXT,
+  FOREIGN KEY (`reservationId`)
+      REFERENCES `Reservation`(`id`)
+);
+"""
 create_seats_table = """
 CREATE TABLE IF NOT EXISTS "Seat" (
   `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
@@ -622,13 +633,14 @@ create_reservation_table = """
 CREATE TABLE IF NOT EXISTS "Reservation" (
   `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
   `movieShowingId` INT,
-  `userId` INT, People INTEGER,
+  `userId` INT,
+  `People` INTEGER,
+  `totalCost` REAL,
   FOREIGN KEY (`movieShowingId`)
       REFERENCES `Timetable`(`id`),
   FOREIGN KEY (`userId`)
       REFERENCES `User`(`id`)
 );"""
-
 
 create_seat_order_table = """
 CREATE TABLE IF NOT EXISTS "SeatOrder" (
@@ -671,17 +683,22 @@ CREATE TABLE Consumable (
     id INTEGER PRIMARY KEY,
     name TEXT NOT NULL,
     category TEXT NOT NULL,
-    price REAL NOT NULL
+    price REAL NOT NULL,
+    isActive INTEGER NOT NULL DEFAULT 1
 );
 """
 
 insert_default_consumable = """
-INSERT INTO Consumable VALUES(1,'Small Popcorn','Food',4.5);
-INSERT INTO Consumable VALUES(2,'Large Popcorn','Food',6.5);
-INSERT INTO Consumable VALUES(3,'Nachos','Food',5.5);
-INSERT INTO Consumable VALUES(4,'Cola','Drink',3.0);
-INSERT INTO Consumable VALUES(5,'Water','Drink',2.5);
-INSERT INTO Consumable VALUES(6,'Orange Juice','Drink',3.5);
+INSERT INTO Consumable (id, name, category, price) VALUES(1,'Small Popcorn','Food',4.5);
+INSERT INTO Consumable (id, name, category, price) VALUES(2,'Large Popcorn','Food',6.5);
+INSERT INTO Consumable (id, name, category, price) VALUES(3,'Nachos','Food',5.5);
+INSERT INTO Consumable (id, name, category, price) VALUES(4,'Cola','Drink',3.0);
+INSERT INTO Consumable (id, name, category, price) VALUES(5,'Water','Drink',2.5);
+INSERT INTO Consumable (id, name, category, price) VALUES(6,'Orange Juice','Drink',3.5);
+INSERT INTO Consumable (id, name, category, price) VALUES(7,'Popcorn and Cola','Combo',7.0);
+INSERT INTO Consumable (id, name, category, price) VALUES(8,'3D Glasses','Extras',3.0);
+INSERT INTO Consumable (id, name, category, price) VALUES(9,'Slippers','Extras',4.0);
+INSERT INTO Consumable (id, name, category, price) VALUES(10,'Warm Blanket','Extras',5.0);
 """
 
 create_consumable_order_table = """
@@ -717,6 +734,27 @@ CREATE TABLE EventTimetable (
 );
 """
 
+create_parking_table = """
+CREATE TABLE IF NOT EXISTS Parking (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    Type INTEGER NOT NULL,
+    Cost REAL NOT NULL
+);
+"""
+
+create_parking_reservation_table = """
+CREATE TABLE IF NOT EXISTS ParkingReservation (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    ParkingId INTEGER NOT NULL,
+    UserId INTEGER NOT NULL,
+    Date  INTEGER NOT NULL,
+    StartTime INTEGER NOT NULL,
+    EndTime INTEGER NOT NULL,
+    TotalCost REAL NOT NULL,
+    FOREIGN KEY (ParkingId) REFERENCES Parking(id),
+    FOREIGN KEY (UserId) REFERENCES User(id)
+);
+"""
 timetable_insert = """
 INSERT INTO Timetable (startTime, endTime, movieId, roomNumber) VALUES (strftime('%s' , 'now', '+14 days'), strftime('%s' , 'now', '+14 days', '+2 hours'), 1, 1)
 """
@@ -731,18 +769,24 @@ insert_default_event_timetables = """
 INSERT INTO EventTimetable VALUES(1, 1, 1);
 INSERT INTO EventTimetable VALUES(2, 2, 2);
 """
-
 import sqlite3
 import os
 
-if os.path.exists("DataSources/project.db"):
-    os.remove("DataSources/project.db")
+db_path = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)),
+    "project.db"
+)
 
-con = sqlite3.connect("DataSources/project.db")
+if os.path.exists(db_path):
+    os.remove(db_path)
+
+con = sqlite3.connect(db_path)
+
 con.execute(create_movie)
 con.executescript(insert_default_movies)
 con.execute(create_timetable_table)
 con.executescript(insert_timetable)
+con.execute(create_message_table)
 con.execute(create_seats_table)
 con.executescript(insert_room_1)
 con.executescript(insert_room_2)
@@ -751,6 +795,8 @@ con.execute(create_seat_order_table)
 con.execute(create_user_table)
 con.executescript(insert_accounts)
 con.execute(create_consumable_table)
+con.execute(create_parking_table)
+con.execute(create_parking_reservation_table)
 con.executescript(insert_default_consumable)
 con.execute(create_consumable_order_table)
 con.execute(create_event_table)
