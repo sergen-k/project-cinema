@@ -82,7 +82,7 @@ public class InspectReservation
             }
         }
 
-        if (foods.Count > 0)
+        if (drinks.Count > 0)
         {
             Console.WriteLine("== Drinks ==");
             foreach (string drink in drinks)
@@ -92,7 +92,7 @@ public class InspectReservation
         }
 
 
-        if (drinks.Count > 0)
+        if (foods.Count > 0)
         {
             Console.WriteLine("== Food ==");
             foreach (string food in foods)
@@ -104,7 +104,7 @@ public class InspectReservation
         if (combo.Count > 0)
         {
             Console.WriteLine("== Food ==");
-            foreach (string food in foods)
+            foreach (string food in combo)
             {
                 System.Console.WriteLine(food);
             }
