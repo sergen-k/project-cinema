@@ -24,6 +24,7 @@ public static class ParkingReservation
   public static ParkingReservationModel ReserveSpot(TimetableModel timetable)
   {
     ParkingLogic parkingLogic = new();
+    ParkingReservationLogic parkingReservationLogic = new();
     long parkingStartTime = timetable.StartTime - 30 * 60;
     long parkingEndTime = timetable.EndTime + 30 * 60;
 
@@ -42,9 +43,10 @@ public static class ParkingReservation
       Console.ReadLine();
       return null;
     }
+    List<int> takenIds = parkingReservationLogic.GetTakenIds(parkingStartTime, parkingEndTime);
 
     Console.Clear();
-    DisplayGridFromList(parkingGrid);
+    DisplayGridFromList(parkingGrid,takenIds);
 
     while (true)
     {
@@ -76,30 +78,38 @@ public static class ParkingReservation
   }
 
 
-  public static void DisplayGridFromList(List<ParkingModel> spots)
-  {
-    // column numbers on top
+ public static void DisplayGridFromList(List<ParkingModel> spots, List<int> takenIds)
+{
+    // column nummers boven
     Console.Write("         ");
     foreach (ParkingModel spot in spots)
     {
-      if (spot.GridRow == 0)
-      {
-        Console.Write($"{spot.GridColumn,-4}");
-      }
+        if (spot.GridRow == 0)
+        {
+            Console.Write($"{spot.GridColumn,-4}");
+        }
     }
 
     int currentRow = -1;
 
     foreach (ParkingModel spot in spots)
     {
-      if (spot.GridRow != currentRow)
-      {
-        currentRow = spot.GridRow;
-        Console.WriteLine();
-        Console.Write($"Row {currentRow,2}: ");
-      }
-      Console.Write("[ ] ");
+        if (spot.GridRow != currentRow)
+        {
+            currentRow = spot.GridRow;
+            Console.WriteLine();
+            Console.Write($"Row {currentRow,2}: ");
+        }
+
+        if (takenIds.Contains(spot.Id))
+        {
+            Console.Write("[X] ");
+        }
+        else
+        {
+            Console.Write("[ ] ");
+        }
     }
     Console.WriteLine();
-  }
+}
 }

@@ -48,6 +48,10 @@ public class ParkingLogic
 
     }
 
+
+
+    
+
    // gebruik alleen maar 1x behalve als je ineens ergens bij de admin pannel een delete parking garage maakt en een nieuwe wil maken 
     public void  InsertgridIntoTable(int [,] parkingGrid){
     

@@ -8,6 +8,12 @@ public class ParkingReservationLogic
     _parkingReservationAccess.Insert(reservation);
 }
 
+public List<int> GetTakenIds(long start, long end)
+{
+    List<ParkingReservationModel> all = _parkingReservationAccess.SelectAll();
 
-
+    return (from reservation in all
+            where reservation.StartTime < end && reservation.EndTime > start
+            select reservation.ParkingId).ToList();
+}
 }

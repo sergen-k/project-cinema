@@ -19,4 +19,11 @@ public class ParkingReservationAccess
 
         _connection.Execute(sql, parking);
     }
+
+
+public List<ParkingReservationModel> SelectAll()
+{
+    string sql = "SELECT * FROM ParkingReservation";
+    return _connection.Query<ParkingReservationModel>(sql).ToList();
+}
 }
