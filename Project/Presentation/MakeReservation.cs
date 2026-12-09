@@ -129,32 +129,16 @@ public static class MakeReservation
         }
 
       // parking reservation flow 
-
-      ParkingReservation.Start(timeslot);      
-      // vraag de start tijd aan de gebruiker, daarna de 
-    
-  
-
-  
-
-
-
-
-
-
-
-
-
-
    
-
-
-
-
-
+     ParkingReservationModel parkingReservation = ParkingReservation.Start(timeslot);      
+      // vraag de start tijd aan de gebruiker, daarna de 
+     
         double totalAmount = totalPrice + foodTotal;
         if (selectedEvent != null)
             totalPrice += toReserveSeats.Count * selectedEvent.Cost;
+         
+      double  parkingCost = parkingReservation.TotalCost;
+      totalAmount += parkingCost;
         Console.Clear();
 
         Console.WriteLine("=== Confirm Your Reservation ===");
@@ -228,7 +212,12 @@ public static class MakeReservation
             }
             if (selectedItems != null)
                 ConsumableOrderLogic.SaveForReservation(reservationId, selectedItems);
-            
+              if (parkingReservation != null)
+            {
+                parkingReservation.ReservationId = reservationId;
+                ParkingReservationLogic parkingLogic = new();
+                parkingLogic.Insert(parkingReservation);
+            }
 
 
           // save the parking reservation

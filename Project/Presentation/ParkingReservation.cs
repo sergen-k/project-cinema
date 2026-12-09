@@ -1,133 +1,90 @@
-
-
 public static class ParkingReservation
 {
-
-
-  public static void Start(TimetableModel timetable)
+  public static ParkingReservationModel Start(TimetableModel timetable)
   {
+    List<OptionBase> options = new();
+    options.Add(new SelectOption("Yes"));
+    options.Add(new SelectOption("No"));
 
+    ConsoleMenu menu = new();
+    menu.SetOptions(options);
 
+    Console.Clear();
+    Console.WriteLine("Do you want to reserve a parking spot?");
+    int chosenOption = menu.SelectOption();
 
-    while (true)
+    if (chosenOption == -1 || options[chosenOption].Label == "No")
     {
-      List<OptionBase> _options = new();
-      Console.Clear();
-      long UserId = UserLogic.CurrentAccount.Id;
-
-      _options.Add(new SelectOption("Yes"));
-      _options.Add(new SelectOption("No"));
-
-
-
-      ConsoleMenu Menu = new();
-      Menu.SetOptions(_options);
-      Console.Clear();
-      Console.WriteLine("Do u want to reserve a parking spot");
-      int chosenOption = Menu.SelectOption();
-      if (chosenOption == -1) return;
-
-
-
-      switch (_options[chosenOption].Label)
-      {
-        case "Yes":
-          ReserveSpot(timetable);
-          break;
-        case "No":
-          // laat hem door gaan zonder een parking spot te hebben
-          break;
-      }
-
+      return null;
     }
+    return ReserveSpot(timetable);
   }
 
 
   public static ParkingReservationModel ReserveSpot(TimetableModel timetable)
   {
-    ParkingReservationLogic parkingReservationLogic = new();
-    ReservationLogic reservationLogic = new();
     ParkingLogic parkingLogic = new();
     long parkingStartTime = timetable.StartTime - 30 * 60;
     long parkingEndTime = timetable.EndTime + 30 * 60;
 
+    Console.Clear();
+    string licensePlate = "";
+    while (licensePlate == "")
+    {
+      Console.WriteLine("Enter your license plate:");
+      licensePlate = (Console.ReadLine() ?? "").Trim();
+    }
 
+    List<ParkingModel> parkingGrid = parkingLogic.SelectAll();
+    if (parkingGrid.Count == 0)
+    {
+      Console.WriteLine("No parking spots found. Press enter to continue.");
+      Console.ReadLine();
+      return null;
+    }
+
+    Console.Clear();
+    DisplayGridFromList(parkingGrid);
 
     while (true)
     {
-      // vraag aan de user voor een kenteken
-
-
-      Console.WriteLine("enter ur licsense plate");
-      string licsensePlate = Console.ReadLine();
-
-      if (licsensePlate != null)
+      Console.WriteLine("Which row? ");
+      string row = (Console.ReadLine() ?? "").Trim();
+      if (row == "")
       {
+        return null;
+      }
 
-        // hier display je de grid 
-        // show grid and let them select what they want. 
-        List<ParkingModel> parkingGrid = parkingLogic.SelectAll();
-        DisplayGridFromList(parkingGrid);
+      Console.WriteLine("Which column?");
+      string column = (Console.ReadLine() ?? "").Trim();
 
-        while (true)
+      foreach (ParkingModel spot in parkingGrid)
+      {
+        if (spot.GridRow.ToString() == row && spot.GridColumn.ToString() == column)
         {
-          Console.WriteLine("Which row?");
-          string row = Console.ReadLine();
-          Console.WriteLine("Which column?");
-          string column = Console.ReadLine();
+          ParkingReservationModel parkingReservation = new();
+          parkingReservation.ParkingId = spot.Id;
+          parkingReservation.LicensePlate = licensePlate;
+          parkingReservation.StartTime = parkingStartTime;
+          parkingReservation.EndTime = parkingEndTime;
+          parkingReservation.TotalCost = spot.Cost;
+          return parkingReservation;
         }
-
-
       }
-      else { Console.WriteLine("Please type something in."); }
-
-    }
-
-
-
-
-
-
-
-
-  }
-
-  public static void LoopAndPrintAn2dArray(int[,] array)
-  {
-
-    // voeg een top layer van 
-    string stringCount = "  ";
-
-    for (int k = 0; k < array.GetLength(1); k++)
-    {
-      stringCount += $"{k}  ";
-    }
-
-
-    Console.WriteLine(stringCount);
-    // row 
-    for (int i = 0; i < array.GetLength(0); i++)
-    {
-      Console.Write($"{i}");
-
-      for (int j = 0; j < array.GetLength(1); j++)
-      {
-        Console.Write(" []");
-      }
-      Console.WriteLine();
+      Console.WriteLine("That spot does not exist.");
     }
   }
-
 
 
   public static void DisplayGridFromList(List<ParkingModel> spots)
   {
-    
+    // column numbers on top
+    Console.Write("         ");
     foreach (ParkingModel spot in spots)
     {
       if (spot.GridRow == 0)
       {
-        Console.Write($"{spot.GridColumn -4}");
+        Console.Write($"{spot.GridColumn,-4}");
       }
     }
 
@@ -139,17 +96,10 @@ public static class ParkingReservation
       {
         currentRow = spot.GridRow;
         Console.WriteLine();
-        Console.Write($"Row {currentRow}: ");
+        Console.Write($"Row {currentRow,2}: ");
       }
-      Console.Write($"[{spot.GridColumn}] ");
+      Console.Write("[ ] ");
     }
     Console.WriteLine();
   }
 }
-
-
-
-
-
-
-

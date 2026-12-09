@@ -1,24 +1,22 @@
-    using Dapper;
-    using Microsoft.Data.Sqlite;
+using Dapper;
+using Microsoft.Data.Sqlite;
+
 public class ParkingReservationAccess
 {
-    private const string Table = "ParkingReservation";
     private readonly SqliteConnection _connection;
-    
+
     public ParkingReservationAccess()
     {
-        _connection = new SqliteConnection("Data Source=YourDatabase.db");
+        _connection = new SqliteConnection($"Data Source=DataSources/project.db");
     }
 
-    public int Insert(ParkingReservationModel reservation)
+    public void Insert(ParkingReservationModel parking)
     {
-        string sql = $@"INSERT INTO {Table} (ParkingId, UserId, StartTime, EndTime, TotalCost)
-                        VALUES (@ParkingId, @UserId, @StartTime, @EndTime, @TotalCost);
-                        SELECT last_insert_rowid();";
+        string sql = @"INSERT INTO ParkingReservation
+                       (ParkingId, ReservationId, LicensePlate, StartTime, EndTime, TotalCost)
+                       VALUES
+                       (@ParkingId, @ReservationId, @LicensePlate, @StartTime, @EndTime, @TotalCost)";
 
-        return _connection.QuerySingle<int>(sql, reservation);
+        _connection.Execute(sql, parking);
     }
-
- 
- 
 }

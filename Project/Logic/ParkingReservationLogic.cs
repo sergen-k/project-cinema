@@ -1,13 +1,12 @@
 public class ParkingReservationLogic
-{
+{ 
+       
     private ParkingReservationAccess _parkingReservationAccess = new();
 
-    public int Insert(ParkingReservationModel reservation)
-    {
-        return _parkingReservationAccess.Insert(reservation);
-    }
-
-    
+   public void Insert(ParkingReservationModel reservation)
+{
+    _parkingReservationAccess.Insert(reservation);
+}
 
 
 
