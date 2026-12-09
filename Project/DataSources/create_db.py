@@ -738,23 +738,148 @@ create_parking_table = """
 CREATE TABLE IF NOT EXISTS Parking (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     Type INTEGER NOT NULL,
-    Cost REAL NOT NULL
+    Cost REAL NOT NULL,
+    GridRow INTEGER NOT NULL,
+    GridColumn INTEGER NOT NULL
 );
 """
+
+insert_default_parkingSpots = """ INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (1, 2, 5, 0, 0);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (2, 2, 5, 0, 1);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (3, 2, 5, 0, 2);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (4, 2, 5, 0, 3);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (5, 2, 5, 0, 4);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (6, 2, 5, 0, 5);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (7, 2, 5, 0, 6);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (8, 2, 5, 0, 7);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (9, 2, 5, 0, 8);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (10, 2, 5, 0, 9);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (11, 2, 5, 0, 10);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (12, 2, 5, 1, 0);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (13, 2, 5, 1, 1);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (14, 2, 5, 1, 2);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (15, 2, 5, 1, 3);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (16, 2, 5, 1, 4);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (17, 2, 5, 1, 5);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (18, 2, 5, 1, 6);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (19, 2, 5, 1, 7);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (20, 2, 5, 1, 8);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (21, 2, 5, 1, 9);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (22, 2, 5, 1, 10);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (23, 2, 5, 2, 0);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (24, 2, 5, 2, 1);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (25, 2, 5, 2, 2);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (26, 2, 5, 2, 3);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (27, 2, 5, 2, 4);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (28, 2, 5, 2, 5);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (29, 2, 5, 2, 6);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (30, 2, 5, 2, 7);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (31, 2, 5, 2, 8);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (32, 2, 5, 2, 9);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (33, 2, 5, 2, 10);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (34, 2, 5, 3, 0);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (35, 2, 5, 3, 1);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (36, 2, 5, 3, 2);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (37, 2, 5, 3, 3);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (38, 2, 5, 3, 4);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (39, 2, 5, 3, 5);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (40, 2, 5, 3, 6);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (41, 2, 5, 3, 7);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (42, 2, 5, 3, 8);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (43, 2, 5, 3, 9);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (44, 2, 5, 3, 10);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (45, 2, 5, 4, 0);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (46, 2, 5, 4, 1);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (47, 2, 5, 4, 2);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (48, 2, 5, 4, 3);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (49, 2, 5, 4, 4);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (50, 2, 5, 4, 5);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (51, 2, 5, 4, 6);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (52, 2, 5, 4, 7);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (53, 2, 5, 4, 8);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (54, 2, 5, 4, 9);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (55, 2, 5, 4, 10);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (56, 2, 5, 5, 0);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (57, 2, 5, 5, 1);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (58, 2, 5, 5, 2);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (59, 2, 5, 5, 3);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (60, 2, 5, 5, 4);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (61, 2, 5, 5, 5);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (62, 2, 5, 5, 6);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (63, 2, 5, 5, 7);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (64, 2, 5, 5, 8);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (65, 2, 5, 5, 9);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (66, 2, 5, 5, 10);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (67, 2, 5, 6, 0);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (68, 2, 5, 6, 1);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (69, 2, 5, 6, 2);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (70, 2, 5, 6, 3);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (71, 2, 5, 6, 4);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (72, 2, 5, 6, 5);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (73, 2, 5, 6, 6);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (74, 2, 5, 6, 7);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (75, 2, 5, 6, 8);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (76, 2, 5, 6, 9);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (77, 2, 5, 6, 10);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (78, 2, 5, 7, 0);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (79, 2, 5, 7, 1);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (80, 2, 5, 7, 2);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (81, 2, 5, 7, 3);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (82, 2, 5, 7, 4);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (83, 2, 5, 7, 5);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (84, 2, 5, 7, 6);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (85, 2, 5, 7, 7);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (86, 2, 5, 7, 8);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (87, 2, 5, 7, 9);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (88, 2, 5, 7, 10);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (89, 2, 5, 8, 0);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (90, 2, 5, 8, 1);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (91, 2, 5, 8, 2);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (92, 2, 5, 8, 3);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (93, 2, 5, 8, 4);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (94, 2, 5, 8, 5);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (95, 2, 5, 8, 6);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (96, 2, 5, 8, 7);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (97, 2, 5, 8, 8);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (98, 2, 5, 8, 9);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (99, 2, 5, 8, 10);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (100, 2, 5, 9, 0);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (101, 2, 5, 9, 1);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (102, 2, 5, 9, 2);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (103, 2, 5, 9, 3);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (104, 2, 5, 9, 4);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (105, 2, 5, 9, 5);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (106, 2, 5, 9, 6);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (107, 2, 5, 9, 7);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (108, 2, 5, 9, 8);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (109, 2, 5, 9, 9);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (110, 2, 5, 9, 10);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (111, 2, 5, 10, 0);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (112, 2, 5, 10, 1);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (113, 2, 5, 10, 2);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (114, 2, 5, 10, 3);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (115, 2, 5, 10, 4);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (116, 2, 5, 10, 5);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (117, 2, 5, 10, 6);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (118, 2, 5, 10, 7);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (119, 2, 5, 10, 8);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (120, 2, 5, 10, 9);
+INSERT OR IGNORE INTO Parking (id, Type, Cost, GridRow, GridColumn) VALUES (121, 2, 5, 10, 10);"""
 
 create_parking_reservation_table = """
 CREATE TABLE IF NOT EXISTS ParkingReservation (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     ParkingId INTEGER NOT NULL,
-    UserId INTEGER NOT NULL,
-    Date  INTEGER NOT NULL,
+    ReservationId INTEGER NOT NULL,
+    LicensePlate TEXT NOT NULL,
     StartTime INTEGER NOT NULL,
     EndTime INTEGER NOT NULL,
     TotalCost REAL NOT NULL,
     FOREIGN KEY (ParkingId) REFERENCES Parking(id),
-    FOREIGN KEY (UserId) REFERENCES User(id)
+    FOREIGN KEY (ReservationId) REFERENCES Reservation(id)
 );
 """
+
 timetable_insert = """
 INSERT INTO Timetable (startTime, endTime, movieId, roomNumber) VALUES (strftime('%s' , 'now', '+14 days'), strftime('%s' , 'now', '+14 days', '+2 hours'), 1, 1)
 """
@@ -797,6 +922,7 @@ con.executescript(insert_accounts)
 con.execute(create_consumable_table)
 con.execute(create_parking_table)
 con.execute(create_parking_reservation_table)
+con.execute(insert_default_parkingSpots)
 con.executescript(insert_default_consumable)
 con.execute(create_consumable_order_table)
 con.execute(create_event_table)
