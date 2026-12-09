@@ -63,9 +63,11 @@ public List<UserModel> SelectAll()
             "DELETE FROM ConsumableOrder WHERE reservationId IN (SELECT id FROM Reservation WHERE userId = @Id)",
             model);
 
-        _connection.Execute("DELETE FROM Reservation WHERE userId = @Id", model);
+        _connection.Execute(
+            "DELETE FROM ParkingReservation WHERE reservationId IN (SELECT id FROM Reservation WHERE userId = @Id)",
+            model);
 
-        _connection.Execute("DELETE FROM ParkingReservation WHERE userId = @Id", model);
+        _connection.Execute("DELETE FROM Reservation WHERE userId = @Id", model);
 
         _connection.Execute($"DELETE FROM {Table} WHERE Id = @Id", model);
     }
