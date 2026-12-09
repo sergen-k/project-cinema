@@ -184,7 +184,7 @@ public static class MakeReservation
         Console.WriteLine("=== Foods and Drinks ===");
         Console.WriteLine($"Foods and Drinks: €{foodTotal:F2}");
         Console.WriteLine("-------------------------");
-        Console.WriteLine($"Total Amount: €{totalAmount + foodTotal:F2}");
+        Console.WriteLine($"Total Amount: €{totalAmount:F2}");
 
         Console.WriteLine();
         Console.WriteLine("Do you want to confirm your reservation? (Y/N)");
