@@ -70,32 +70,58 @@ public class ViewReservation
 
     public void FetchData(UserModel user)
     {
-        List<ReservationModel> AllReservations = _reservationLogic.GetByUser(user);
-        foreach (ReservationModel reservation in AllReservations)
+        _reservations.Clear();
+        List<ReservationModel> allReservations = _reservationLogic.GetByUser(user);
+        foreach (ReservationModel reservation in allReservations)
         {
             // fetch movie
             TimetableModel timetable = _timetableLogic.Select((int)reservation.MovieShowingId);
             MovieModel movie = _movieLogic.Select((int)timetable.MovieId);
 
+            _reservations.Add((reservation, movie.Title, timetable.HumanReadableStartTime, reservation.TotalCost));
+        }
+    }
 
-            // fetch seats for price
-            double totalCost = 0;
-            List<SeatOrderModel> seatOrders = _seatOrderLogic.SelectForReservation(reservation);
-            List<SeatModel> seats = [];
+    public void StartForAdmin(UserModel user)
+    {
+        FetchData(user);
 
-            foreach (SeatOrderModel seatOrder in seatOrders)
+        if (_reservations.Count == 0)
+        {
+            Console.Clear();
+            Console.WriteLine("This user has no reservations.");
+            Console.WriteLine("Press any key to return.");
+            Console.ReadKey(true);
+            return;
+        }
+
+        while (true)
+        {
+            ScrollableMenu menu = new();
+            _options.Clear();
+
+            foreach (var item in _reservations)
             {
-                SeatModel seat = _seatLogic.SelectFromSeatOrder(seatOrder);
-                seats.Add(seat);
+                (ReservationModel model, string title, DateTime time, double price) = item;
+
+                _options.Add(new ScrollOption(
+                    $"#{model.Id} - {title} - {time:dd/MM/yyyy HH:mm} - {model.People} people - €{price:F2}"
+                ));
             }
 
-            foreach (SeatModel seat in seats)
+            menu.SetOptions(_options);
+
+            int option = menu.SelectOption();
+
+            if (option == -1)
             {
-                totalCost += seat.SeatCost;
+                return;
             }
 
+            ReservationModel selectedReservation = _reservations[option].Item1;
 
-            _reservations.Add((reservation, movie.Title, timetable.HumanReadableStartTime, totalCost));
+            InspectReservation inspectReservation = new();
+            inspectReservation.Start(selectedReservation);
         }
     }
 }
