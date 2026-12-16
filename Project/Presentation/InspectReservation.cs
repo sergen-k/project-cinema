@@ -21,7 +21,8 @@ public class InspectReservation
         double totalCost = 0;
         List<SeatModel> seats = GetSeats(reservation);
 
-        Console.WriteLine("=== Your Reservation ===");
+        Console.WriteLine("=== Reservation Details ===");
+        Console.WriteLine($"Reservation ID: {reservation.Id}");
         Console.WriteLine($"Movie: {movie.Title}");
         Console.WriteLine($"Date: {timetable.HumanReadableStartTime:dd/MM/yyyy}");
         Console.WriteLine($"Time: {timetable.HumanReadableStartTime:HH:mm} - {timetable.HumanReadableEndtime:HH:mm}");
@@ -103,24 +104,24 @@ public class InspectReservation
 
         if (combo.Count > 0)
         {
-            Console.WriteLine("== Food ==");
-            foreach (string food in combo)
+            Console.WriteLine("== Combos ==");
+            foreach (string item in combo)
             {
-                System.Console.WriteLine(food);
+                System.Console.WriteLine(item);
             }
         }
 
         if (extra.Count > 0)
         {
-            Console.WriteLine("== Food ==");
-            foreach (string food in foods)
+            Console.WriteLine("== Extras ==");
+            foreach (string item in extra)
             {
-                System.Console.WriteLine(food);
+                System.Console.WriteLine(item);
             }
         }
 
 
-        System.Console.WriteLine($"Total Price: {totalCost:F2}");
+        System.Console.WriteLine($"Total Price: {reservation.TotalCost:F2}");
 
         Console.ReadKey();
         // Console.WriteLine($"Food and Drink items: {selectedItems.Count}");

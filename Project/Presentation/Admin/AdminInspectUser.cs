@@ -27,6 +27,7 @@ public static class AdminInspectUser
             _options.Add(new InfoOption(""));
             _options.Add(new SelectOption($"Change Account Role"));
             _options.Add(new SelectOption($"Change Account Details"));
+            _options.Add(new SelectOption("View Reservations"));
             _options.Add(new SelectOption($"Delete Account"));
             menu.SetOptions(_options);
             int option = menu.SelectOption();
@@ -48,6 +49,10 @@ public static class AdminInspectUser
                         return;
                     }
                     break;
+                case "View Reservations":
+                    ViewReservation viewReservation = new();
+                    viewReservation.StartForAdmin(_inspectingUser);
+                    continue;
             }
             _userLogic.UpdateUser(_inspectingUser);
             if (user.Id == UserLogic.CurrentAccount.Id)
